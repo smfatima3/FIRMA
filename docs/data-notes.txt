@@ -1,0 +1,13 @@
+FIRMA test pairs and translation explorer
+Adapted from internlm/Lean-Workbook, wkbk_1009.parquet
+https://huggingface.co/datasets/internlm/Lean-Workbook/tree/2e066e310b2c6d2c27616927ae131f82901c8f1c
+License for Lean-Workbook materials is Apache 2.0. See LICENSE-Apache-2.0.txt.
+
+Changes include selecting rows with upstream status proved, retaining the first
+source occurrence per problem in the 200-row comparison, renaming fields
+and dropping proofs and other metadata. source_row is zero-based. The 195
+references are theorem statements, often with sorry. They have not been
+independently proved. Predictions are archived text, not reference answers.
+The viewer shows the first occurrence for each ID. It removes matched
+prompt prefixes and displays an empty answer for one unrecoverable output.
+Original dataset authors and paper: https://arxiv.org/abs/2406.03847

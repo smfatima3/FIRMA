@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf9f4">
+<title>FIRMA · Mathematical language alignment</title>
+<meta name="description" content="Explore Maryam Fatima’s MathNLP 2025 paper on translation between Lean statements and mathematical English. Inspect 195 archived examples in both directions.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="archive.js"></script>
+<script defer src="page.js"></script>
+</head>
+<body>
+<svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol viewBox="0 0 24 24" id="arrow"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="external"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol viewBox="0 0 24 24" id="paper"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"/></symbol>
+<symbol viewBox="0 0 24 24" id="copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4V3h12v2"/></symbol>
+<symbol viewBox="0 0 24 24" id="down"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol viewBox="0 0 24 24" id="git"><path fill="currentColor" stroke="none" d="M12 .9a11.2 11.2 0 0 0-3.5 21.85c.56.1.76-.24.76-.54v-2.09c-3.12.68-3.78-1.32-3.78-1.32-.51-1.29-1.25-1.64-1.25-1.64-1.02-.69.08-.68.08-.68 1.12.08 1.72 1.16 1.72 1.16 1 1.7 2.62 1.21 3.26.92.1-.72.39-1.21.71-1.49-2.49-.28-5.11-1.24-5.11-5.53 0-1.22.44-2.22 1.16-3-.11-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.14a10.66 10.66 0 0 1 5.6 0c2.14-1.45 3.08-1.14 3.08-1.14.62 1.54.23 2.68.11 2.96.73.78 1.16 1.78 1.16 3 0 4.3-2.62 5.24-5.12 5.52.4.35.76 1.03.76 2.08v3.07c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="mark.svg" alt="" width="36" height="36">FIRMA</a>
+<nav aria-label="Page"><a href="#explore">Examples</a><a href="#method">Method</a><a href="#results">Results</a><a href="#data">Data</a><a href="#cite">Cite</a></nav>
+<a class="git" href="https://github.com/smfatima3/FIRMA"><svg><use href="#git"/></svg>GitHub<svg><use href="#external"/></svg></a>
+</div></header>
+<main id="top">
+<div class="wrap hero">
+<div class="intro">
+<div class="kicker"><span class="rule"></span>MathNLP 2025 <span class="dot"></span> Suzhou, China</div>
+<h1>FIRMA</h1>
+<p class="title">Bidirectional Formal-Informal Mathematical Language Alignment with Proof-Theoretic Grounding</p>
+<p class="author">Maryam Fatima</p>
+<div class="actions">
+<a class="button fill" href="https://aclanthology.org/2025.mathnlp-main.5.pdf"><svg><use href="#paper"/></svg>Read the paper</a>
+<a class="button" href="#explore">Explore translations<svg><use href="#arrow"/></svg></a>
+</div>
+</div>
+<div class="art" aria-hidden="true">
+<canvas width="1320" height="1000" id="surface"></canvas>
+<div class="caption"><span>Lean 4</span><span class="both">⟷</span><span>Mathematical English</span></div>
+</div>
+</div>
+<section class="examples" id="explore">
+<div class="wrap">
+<div class="heading">
+<div><div class="kicker"><span class="rule"></span>Translation explorer</div><h2>One problem, two languages</h2></div>
+<div class="segments" aria-label="Translation direction" role="group">
+<button id="f2i" aria-pressed="true">Lean → English</button><button id="i2f" aria-pressed="false">English → Lean</button>
+</div></div>
+<p class="deck">Inspect FIRMA’s saved predictions for 195 problems. Switch direction to see what changes.</p>
+<noscript>Enable JavaScript to explore the saved translations.</noscript>
+<div class="viewer">
+<div class="toolbar"><div class="navsteps">
+<button id="prev" aria-label="Previous example"><svg><use href="#arrow"/></svg></button>
+<button id="next" aria-label="Next example"><svg><use href="#arrow"/></svg></button></div>
+<select id="picker" aria-label="Choose a problem"></select>
+<span id="count"></span></div>
+<div class="panes" aria-live="polite">
+<div><label id="from"></label><div id="source" class="statement"></div></div>
+<div><label id="to"></label><div id="prediction" class="statement"></div></div>
+</div>
+<div class="review" id="review"></div>
+<details id="raw"><summary>Compare with the reference</summary>
+<div class="compare"><label>Reference</label><pre id="target"></pre><label>Saved answer after prompt removal</label><pre id="verbatim"></pre><span id="row"></span></div>
+</details></div>
+<p class="note">Examples come from the archived comparison. The first five include reading notes. The Lean keyword <code>sorry</code> marks an unfinished proof.</p>
+</div></section>
+<section id="method" class="wrap">
+<div class="kicker"><span class="rule"></span>Method</div>
+<h2>What must survive translation?</h2>
+<p class="explain">A single symbol can change the problem. For instance, replacing ℝ with ℂ changes which values a variable may take. The paper explores three ways to help a translator preserve these details.</p>
+<div class="columns">
+<article><b>01</b><h3>Represent structure</h3><p>Read symbols in context, from individual operators to the relationships between hypotheses and conclusions.</p></article>
+<article><b>02</b><h3>Route by complexity</h3><p>Learn how much to rely on each of four specialized networks for a given mathematical statement.</p></article>
+<article><b>03</b><h3>Track dependencies</h3><p>Restrict attention according to the logical flow of an argument. The paper also proposes training on translations in both directions.</p></article>
+</div>
+<p class="note">The release includes a smaller reconstruction with causal attention. It does not implement the paper’s full proof hierarchy or certify proofs.</p>
+</section>
+<section id="results" class="dark">
+<div class="wrap">
+<div class="kicker"><span class="rule"></span>Evaluation</div>
+<div class="heading"><h2>Reading the scores</h2>
+<div class="segments" role="group" aria-label="Score view"><button id="stored" aria-pressed="true">Paper</button><button id="rescored" aria-pressed="false">Prompt removed</button></div></div>
+<p class="deck" id="description" aria-live="polite"></p>
+<div class="chart" id="plot"></div>
+<p class="note">Table 3 averages BLEU and ROUGE-L in both directions. These scores measure text overlap. A higher score cannot establish that a theorem is correct.</p>
+<div class="callout"><strong>How to interpret the comparison</strong><p>The archive contains 200 rows for 195 distinct problems. The original scoring included prompts in FIRMA’s output. One answer could not be separated, and 374 of 400 REAL-Prover outputs were blank. The baselines need a fresh evaluation before drawing conclusions about relative performance.</p></div>
+</div></section>
+<section id="data" class="wrap">
+<div class="kicker"><span class="rule"></span>Dataset</div>
+<h2>Work with the pairs</h2>
+<p class="explain">The new splits use <a href="https://huggingface.co/datasets/internlm/Lean-Workbook">Lean-Workbook</a>. The test set contains each problem from the archived comparison once. The training and validation splits exclude all identified evaluation problems.</p>
+<div class="counts"><span><b>9,511</b>Training</span><span><b>256</b>Validation</span><span><b>195</b>Test</span></div>
+<div class="actions"><a class="button fill" href="test.jsonl" download="firma-test.jsonl"><svg><use href="#down"/></svg>Test pairs · JSONL</a><a class="button" href="https://github.com/smfatima3/FIRMA">Repository<svg><use href="#external"/></svg></a></div>
+<p class="note">Adapted from internlm/Lean-Workbook under <a href="LICENSE-Apache-2.0.txt">Apache 2.0</a>. Each row includes its original ID and source row number. <a href="data-notes.txt">Data notes</a></p>
+</section>
+<section id="cite" class="wrap">
+<div class="heading"><h2>Cite this paper</h2><button class="button" id="citecopy"><svg><use href="#copy"/></svg><span>Copy BibTeX</span></button></div>
+<pre id="bib">@inproceedings{fatima-2025-firma,
+  title = "{FIRMA}: Bidirectional Formal-Informal Mathematical Language Alignment with Proof-Theoretic Grounding",
+  author = "Fatima, Maryam",
+  booktitle = "Proceedings of The 3rd Workshop on Mathematical Natural Language Processing ({M}ath{NLP} 2025)",
+  year = "2025",
+  month = nov,
+  address = "Suzhou, China",
+  publisher = "Association for Computational Linguistics",
+  pages = "62--76",
+  doi = "10.18653/v1/2025.mathnlp-main.5",
+  url = "https://aclanthology.org/2025.mathnlp-main.5/"
+}</pre></section>
+</main>
+<footer><div class="wrap"><span>Maryam Fatima · MathNLP 2025</span><a href="https://aclanthology.org/2025.mathnlp-main.5/">ACL Anthology ↗</a></div></footer>
+</body></html>
