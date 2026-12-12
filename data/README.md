@@ -9,10 +9,12 @@ These files support two different uses. The ordered archives let readers inspect
 | [train.jsonl](train.jsonl) | 9,511 | Remaining eligible problems after validation selection |
 | [valid.jsonl](valid.jsonl) | 256 | First eligible problems ordered by the SHA-256 of the ID |
 | [test.jsonl](test.jsonl) | 195 | First occurrence of each distinct ID in the main comparison |
+| [proved.jsonl](proved.jsonl) | 83 | Complete verified declarations with new English readings, drawn from the test set |
+| [verification.jsonl](verification.jsonl) | 195 | Proof status, repairs and review flags by ID and original comparison row |
 
-Each line is a UTF-8 JSON object. `id` is the upstream problem identifier. `formal` is a Lean theorem statement. `informal` is the original natural-language problem, often with LaTeX. `source_row` is the zero-based row index in the pinned Parquet file. Whitespace and LaTeX are preserved.
+Each pair has an upstream `id`, a zero-based `source_row`, a Lean `formal` field and an `informal` text field. For translation the formal side ends at the proposition. These statement fragments are prompts or targets, not standalone Lean files. The proved subset contains full declarations for use with `import Mathlib`. Keep the proved subset out of training when evaluating on the test set.
 
-Each formal statement ends with `by sorry`. The data is suitable for studying statement translation. It does not contain checked proofs. Upstream `proved` refers to the source record. A statement can be syntactically invalid, omit assumptions, or formalize a different problem. Assessing semantic equivalence requires review beyond the automated checks here.
+The [proof report](../results/PROOFS.md) distinguishes original statements, notation repairs, revised claims and counterexamples. Open candidates require review and can still be invalid or under-specified. Use the [historical records](history/) only for score replay. They retain the original incomplete text verbatim.
 
 ## Source and transformations
 
@@ -22,11 +24,11 @@ The builder applies the following procedure.
 
 1. Start with 25,214 upstream rows. Keep 18,985 marked `proved`. Repeated IDs must agree on their paired text after normalization. Keep the first source occurrence of each ID, yielding 10,434 problems.
 2. Reserve the union of all three archived ID sets. The main comparison supplies 195 test problems. Hold out another 63 IDs that occur only in the other runs.
-3. Sort candidates by the SHA-256 digest of their UTF-8 ID. Screen theorem headers, outer type declarations, delimiter balance, the proof placeholder, URLs, at signs and control characters. [review.jsonl](review.jsonl) lists structural and text flags by ID. These are conservative heuristics.
+3. Sort candidates by the SHA-256 digest of their UTF-8 ID. Screen theorem headers, outer type declarations, delimiter balance, unfinished proof text, URLs, at signs and control characters. [review.jsonl](review.jsonl) lists structural and text flags by ID. These are conservative heuristics.
 4. Exclude exact matches on either side against reserved or previously accepted examples. The comparison normalizes Unicode to NFC, collapses whitespace and ignores the theorem name on the formal side. It does not detect all paraphrases, equivalent formulae or pretraining overlap.
 5. Assign 256 validation problems and the remainder to training. [manifest.json](manifest.json) records counts, exclusions, the pinned revision and SHA-256 checksums.
 
-Two test references remain unchanged for score replay. `lean_workbook_plus_43618` lacks a declaration colon and `lean_workbook_plus_62586` includes an extraneous `@above`. The viewer flags both. Inspect their effect before drawing conclusions. The test set is public, with archived outputs available, so it is unsuitable as a blind benchmark.
+The active test split applies the edits in `verification.jsonl` after split selection. For example, row 110 now binds the polynomial variable, and row 170 drops an unrelated forum marker. Training ID `lean_workbook_plus_63077` now has a translation of its proposition in place of a forum reply. All three translation splits omit unfinished proof bodies. Entries marked `proved` upstream describe the source dataset. Only the separate proof collection has passed the checks recorded here. The public test set is unsuitable as a blind benchmark.
 
 ## Rebuild and verify
 
@@ -39,13 +41,13 @@ python -c "from pathlib import Path; from firma.data import validate; print(vali
 python -m firma.data
 ```
 
-Omitting `--out` rebuilds the bundled splits and manifest in place. The builder uses the committed run IDs. It cannot regenerate model predictions. After a deliberate data revision, run `python -m firma.site` with scoring dependencies installed to refresh the site.
+Omitting `--out` rebuilds the bundled splits and manifest in place. The builder uses the committed run IDs, verification edits and proof collection. It cannot regenerate model predictions. After a deliberate data revision, run `python -m firma.site` with scoring dependencies installed to refresh the site.
 
 ## Archived runs
 
 | File | Rows | Distinct IDs | What is preserved |
 |---|---:|---:|---|
-| [comparison.jsonl](comparison.jsonl) | 200 | 195 | Ordered predictions, four overlap metrics and generation time for each system |
+| [comparison.jsonl.gz](history/comparison.jsonl.gz) | 200 | 195 | Ordered predictions, four overlap metrics and generation time for each system |
 | [ablation.jsonl](ablation.jsonl) | 50 | 33 | Ordered ID, level and historical mean scores for six configurations |
 | [additional.jsonl](additional.jsonl) | 100 | 64 | Ordered IDs from the separate Lean-Workbook run |
 

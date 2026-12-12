@@ -1,13 +1,17 @@
 """Canonical paired statements, split checks and release integrity."""
 
+import gzip
 import hashlib
 import json
 import re
 import unicodedata
 from pathlib import Path
 
+from .diagnostics import HOLE
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
+HISTORY = DATA / "history"
 SPLITS = ("train", "valid", "test")
 
 
@@ -25,13 +29,18 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def statement(text):
+    """Convert a workbook declaration to a translation target without a proof body."""
+    return re.sub(r"\s*:=\s*by\s+sorry\s*$", "", text).strip()
+
+
 def structure_issue(row):
     """Conservative delimiter and header screen, not a Lean parser."""
     header = "theorem " + row["id"] + " "
     text = row["formal"].strip()
-    if not text.startswith(header) or not re.search(r":=\s*by\s+sorry$", text):
+    if not text.startswith(header) or HOLE.search(text):
         return "header_or_ending"
-    statement = text[len(header) :].rsplit(":=", 1)[0].strip()
+    statement = text[len(header) :].strip()
     stack = []
     closers = dict(zip("([{⟨⦃", ")]}⟩⦄"))
     colon = None
@@ -53,7 +62,8 @@ def structure_issue(row):
 
 
 def rows(path):
-    with Path(path).open(encoding="utf-8") as file:
+    opener = gzip.open if Path(path).suffix == ".gz" else open
+    with opener(path, "rt", encoding="utf-8") as file:
         for line_number, line in enumerate(file, 1):
             try:
                 row = json.loads(line)
@@ -112,7 +122,7 @@ def validate(folder=DATA):
     check_splits(splits)
     for name, records in splits.items():
         for row in records:
-            if name != "test" and structure_issue(row):
+            if HOLE.search(row["formal"]) or (name != "test" and structure_issue(row)):
                 raise ValueError(f"{name}: malformed statement {row['id']}")
             if not row["formal"].lstrip().startswith("theorem " + row["id"] + " "):
                 raise ValueError(f"{name}: unexpected theorem name for {row['id']}")
@@ -122,6 +132,9 @@ def validate(folder=DATA):
         path = folder / name
         if sha(path) != meta["sha256"] or sum(1 for _ in rows(path)) != meta["rows"]:
             raise ValueError(f"Manifest mismatch for {name}")
+    for r in pairs(folder / "proved.jsonl"):
+        if HOLE.search(r["formal"]) or ":= by" not in r["formal"]:
+            raise ValueError(f"Incomplete proof for {r['id']}")
     return {name: len(values) for name, values in splits.items()}
 
 

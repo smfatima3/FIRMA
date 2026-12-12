@@ -1,3 +1,7 @@
+# Verification update
+
+The current proof release passed seven standard-library regression tests, split validation, dataset checksums and the offline explorer checks at 375 and 1,360 pixels in Chrome. The historical replay inputs match their original SHA-256 hashes after decompression. See the [proof report](PROOFS.md) and [Lean verification record](lean.json). The following earlier results refer to the previous release.
+
 # Local validation record
 
 Tested on Windows with Python 3.13.3 and CPU-only PyTorch 2.13.0. The model stack used Transformers 4.52.4, PEFT 0.15.2 and Accelerate 1.7.0. The data and metric checks used PyArrow 20.0.0, SacreBLEU 2.5.1, rouge-score 0.1.2 and NLTK 3.9.1.

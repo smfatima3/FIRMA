@@ -6,8 +6,12 @@ License for Lean-Workbook materials is Apache 2.0. See LICENSE-Apache-2.0.txt.
 Changes include selecting rows with upstream status proved, retaining the first
 source occurrence per problem in the 200-row comparison, renaming fields
 and dropping proofs and other metadata. source_row is zero-based. The 195
-references are theorem statements, often with sorry. They have not been
-independently proved. Predictions are archived text, not reference answers.
-The viewer shows the first occurrence for each ID. It removes matched
-prompt prefixes and displays an empty answer for one unrecoverable output.
-Original dataset authors and paper: https://arxiv.org/abs/2406.03847
+test pairs are statement translations without proof bodies. The updated
+references include reviewed English and formal corrections. The separate
+Firma.lean file contains 83 proofs and two counterexamples. Open problems
+are unverified. Proofs and corrections postdate the paper.
+
+The viewer shows the first saved prediction for each ID, removes matched
+prompt prefixes and omits incomplete proof bodies and subsequent text.
+The full historical texts are preserved under data/history in the repository.
+Original dataset authors and paper https://arxiv.org/abs/2406.03847

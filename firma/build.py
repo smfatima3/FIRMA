@@ -11,11 +11,13 @@ from pathlib import Path
 
 from .data import (
     DATA,
+    HISTORY,
     SPLITS,
     check_splits,
     keys,
     rows,
     sha,
+    statement,
     structure_issue,
     write_rows,
 )
@@ -23,7 +25,27 @@ from .data import (
 SOURCE = "internlm/Lean-Workbook"
 REVISION = "2e066e310b2c6d2c27616927ae131f82901c8f1c"
 DIGEST = "80275c48d2ec0f989aadb248380f37b9da5131c48a17a7a92898f760c2c663f2"
-ARCHIVES = ("comparison", "ablation", "additional")
+ARCHIVES = ("history/comparison.jsonl.gz", "ablation.jsonl", "additional.jsonl")
+EXTRAS = ("history/test.jsonl.gz", "legacy-map.jsonl", "review.jsonl",
+          "verification.jsonl", "proved.jsonl")
+
+
+def write_manifest(folder, dropped):
+    meta = {}
+    for name in (*(f"{s}.jsonl" for s in SPLITS), *ARCHIVES, *EXTRAS):
+        file = folder / name
+        meta[name] = {"rows": sum(1 for _ in rows(file)), "sha256": sha(file)}
+    manifest = {
+        "source": SOURCE,
+        "revision": REVISION,
+        "sha256": DIGEST,
+        "excluded": dict(dropped),
+        "files": meta,
+    }
+    (folder / "manifest.json").write_text(
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
+    return manifest
 
 
 def fetch(path, source, revision, name, digest):
@@ -45,7 +67,7 @@ def build(path, folder):
 
     path = fetch(path, SOURCE, REVISION, "wkbk_1009.parquet", DIGEST)
     archives = {
-        name: [r["id"] for r in rows(DATA / f"{name}.jsonl")] for name in ARCHIVES
+        name: [r["id"] for r in rows(DATA / name)] for name in ARCHIVES
     }
     reserved = set().union(*archives.values())
     index, dropped = {}, Counter()
@@ -72,7 +94,16 @@ def build(path, folder):
             continue
         index[item["id"]] = item
 
-    test = [index[i] for i in dict.fromkeys(archives["comparison"])]
+    test = [index[i] for i in dict.fromkeys(archives["history/comparison.jsonl.gz"])]
+    if test != list(rows(HISTORY / "test.jsonl.gz")):
+        raise ValueError("Archived test inputs changed")
+    for item in index.values():
+        item["formal"] = statement(item["formal"])
+        if item["id"] == "lean_workbook_plus_63077":
+            item["informal"] = (
+                "Let p be prime and m an integer. The product mp is the square "
+                "of a natural number if and only if it is the square of an integer."
+            )
     excluded = [set(x) for x in zip(*(keys(index[i]) for i in reserved))]
     dropped["other_reserved"] = len(reserved) - len(test)
     eligible = []
@@ -110,28 +141,24 @@ def build(path, folder):
         for k, seen in zip(keys(row), excluded):
             seen.add(k)
         eligible.append(row)
+    edits = {r["id"]: r for r in rows(DATA / "verification.jsonl")}
+    for item in test:
+        edit = edits[item["id"]]
+        if edit.get("statement"):
+            item["formal"] = edit["statement"]
+        if edit.get("english"):
+            item["informal"] = edit["english"]
     split = {"train": eligible[256:], "valid": eligible[:256], "test": test}
     check_splits(split)
     for name, records in split.items():
         write_rows(folder / f"{name}.jsonl", records)
     write_rows(folder / "review.jsonl", review)
-    meta = {}
-    for name in (*SPLITS, *ARCHIVES, "legacy-map", "review"):
-        file = folder / f"{name}.jsonl"
-        if name in (*ARCHIVES, "legacy-map") and folder.resolve() != DATA.resolve():
-            shutil.copyfile(DATA / file.name, file)
-        meta[file.name] = {"rows": sum(1 for _ in rows(file)), "sha256": sha(file)}
-    manifest = {
-        "source": SOURCE,
-        "revision": REVISION,
-        "sha256": DIGEST,
-        "excluded": dict(dropped),
-        "files": meta,
-    }
-    (folder / "manifest.json").write_text(
-        json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n"
-    )
-    print(json.dumps(manifest, indent=2))
+    if folder.resolve() != DATA.resolve():
+        for name in (*ARCHIVES, *EXTRAS):
+            if name != "review.jsonl":
+                (folder / name).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(DATA / name, folder / name)
+    print(json.dumps(write_manifest(folder, dropped), indent=2))
 
 
 if __name__ == "__main__":

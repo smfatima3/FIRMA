@@ -15,19 +15,19 @@
   "files": {
     "train.jsonl": {
       "rows": 9511,
-      "sha256": "1ff8b4738351213a00b96f3d718b906ea6153edd5cc95ca2a53dcd4100b27172"
+      "sha256": "52131c173e6193569b801bad999ad101e94a9d211d0eb622b0a83c83be3a7966"
     },
     "valid.jsonl": {
       "rows": 256,
-      "sha256": "e040b614528e3bf318c01d52c8ce63eb35846b4b9e3d025b678807c295634fc2"
+      "sha256": "6230e2940f1880b12cc1b80a7aa26bc08a19c9cc65fd353808e197d402f52d22"
     },
     "test.jsonl": {
       "rows": 195,
-      "sha256": "ec8f680de8e0914e2299c92de2c9293b6aeb6878e75a9e2351a22e822e053d10"
+      "sha256": "af310d13b411c7e7bc1bbb7a64f39448e9c433abc951f15a051635a039a94f51"
     },
-    "comparison.jsonl": {
+    "history/comparison.jsonl.gz": {
       "rows": 200,
-      "sha256": "fc3b4bb61226501711ab501a9f5a2ac65e89ed174f65e44de1975d9334ef9496"
+      "sha256": "3259e9b19590ab9892a8983cf9c6eee452e4eff3eda4326e6a695d3e4af6374b"
     },
     "ablation.jsonl": {
       "rows": 50,
@@ -37,6 +37,10 @@
       "rows": 100,
       "sha256": "86369f46067d56db74a9317934dd539264652e26cb911db613f65494bfe557bc"
     },
+    "history/test.jsonl.gz": {
+      "rows": 195,
+      "sha256": "2d01c47095e28f968a099547f84f341696f661be2901b6a53285593b1003d553"
+    },
     "legacy-map.jsonl": {
       "rows": 702,
       "sha256": "2320061e17f392f5f089dc178ab2d61e9142e2e3a5d903ddff2ef2a786078202"
@@ -44,6 +48,14 @@
     "review.jsonl": {
       "rows": 236,
       "sha256": "10a84b166d976558925474f690bbf43ef65ca97fa627e2338ad2cddf8d8d3d21"
+    },
+    "verification.jsonl": {
+      "rows": 195,
+      "sha256": "a37b92448215b16fb290db734bd1d5056f637678e736cdb8e759b59b7a14d240"
+    },
+    "proved.jsonl": {
+      "rows": 83,
+      "sha256": "5e125004064fe3e781a71009426f9f7840073f07c95b0d6505b1fe0ee6246768"
     }
   }
 }

@@ -8,20 +8,54 @@ Maryam Fatima · MathNLP 2025 · Suzhou, China · pp. 62–76
 
 FIRMA studies translation between Lean theorem statements and mathematical English. This repository contains archived model outputs, a script that reproduces the scores from those outputs, a new data split, and a trainable reconstruction. The original trained checkpoint is unavailable. The reconstruction has its own configuration and evaluation path.
 
-## See a translation
+## A theorem with a checked proof
 
-Visit the [interactive translation explorer](https://smfatima3.github.io/FIRMA/#explore) or open [docs/index.html](docs/index.html) after downloading the repository. The page works offline. Explore all 195 distinct test problems, switch direction, and compare the saved answers with references. The first five examples include commentary.
+[Open row 28](https://smfatima3.github.io/FIRMA/#row-28) · [Lean source](docs/Firma.lean) · [83 proved pairs](data/proved.jsonl) · [Verification report](results/PROOFS.md)
 
-In comparison row 28, FIRMA translated this statement into English.
+> For real numbers y₁ and y₂, if y₁³ + y₁ = y₂³ + y₂, then y₁ = y₂.
 
 ```lean
+import Mathlib
+
 theorem lean_workbook_plus_8738 (y₁ y₂ : ℝ)
-    (h₁ : y₁ ^ 3 + y₁ = y₂ ^ 3 + y₂) : y₁ = y₂ := by sorry
+    (h₁ : y₁ ^ 3 + y₁ = y₂ ^ 3 + y₂) : y₁ = y₂ := by
+  have hp : 0 < y₁ ^ 2 + y₁ * y₂ + y₂ ^ 2 + 1 := by
+    nlinarith [sq_nonneg (y₁ + y₂), sq_nonneg y₁, sq_nonneg y₂]
+  have hz : (y₁ - y₂) * (y₁ ^ 2 + y₁ * y₂ + y₂ ^ 2 + 1) = 0 := by
+    linear_combination h₁
+  exact sub_eq_zero.mp ((mul_eq_zero.mp hz).resolve_right hp.ne')
 ```
 
-> If $y_1^3 + y_1 = y_2^3 + y_2$, then $y_1 = y_2$
+Subtract the two sides and factor out $y_1-y_2$. The remaining factor is $1+((y_1+y_2)^2+y_1^2+y_2^2)/2$, which is strictly positive over the reals. The first factor must therefore be zero.
 
-In the other direction, the model chose complex numbers. That small change makes the claim false because 0 and i both map to 0 under $x^3+x$. Text overlap alone cannot detect this error. The `sorry` placeholder also means there is no completed proof.
+The archived English left the domain implicit. In the reverse direction FIRMA chose ℂ. Since $i^3+i=0^3+0=0$ and $i\ne 0$, the complex claim is false. [The Lean file](docs/Firma.lean) proves both the real theorem and the failure of injectivity over ℂ.
+
+## What Lean checked
+
+The [explorer](https://smfatima3.github.io/FIRMA/#explore) covers all 195 comparison problems. It works offline from [docs/index.html](docs/index.html). Switch direction, filter by proof status and open the saved answer to compare it with the reference.
+
+| Outcome | Problems |
+|---|---:|
+| Original statement proved | 71 |
+| Proved after updating notation or qualifying a name | 7 |
+| Revised mathematical statement proved | 5 |
+| Real interpretation refuted by a counterexample | 1 |
+| Still unproved | 111 |
+
+The 83 proofs and two counterexamples were written and checked after publication. One counterexample shares row 28 with a proof. These counts describe the reference collection. They do not measure FIRMA’s accuracy. Use [proved.jsonl](data/proved.jsonl) for complete proofs and [verification.jsonl](data/verification.jsonl) for per-problem decisions. Training, validation and test pairs contain statements without proof bodies.
+
+```bash
+python -m firma.proofs
+python -m unittest discover -s tests -p "test_proofs.py" -v
+```
+
+These commands check the stored verification record and dataset integrity using the standard library. To independently recheck the proofs with Lean and Mathlib, install [Elan](https://github.com/leanprover/elan) and run the following from the repository root.
+
+```bash
+lake update
+lake exe cache get
+python -m firma.proofs --lean
+```
 
 ## Start with the data
 
@@ -37,7 +71,7 @@ python -m firma.data
 | [Validation](data/valid.jsonl) | 256 | Model selection |
 | [Test](data/test.jsonl) | 195 | One reference per distinct problem in the original comparison |
 
-Each UTF-8 JSON line has `id`, `formal`, `informal` and `source_row`. Training and validation exclude all 258 distinct IDs found across the archived runs. The [data card](data/README.md) documents the filtering, two flagged test references and the separate recovery procedure for the early ProofNet/miniF2F experiments.
+Each UTF-8 JSON line has `id`, `formal`, `informal` and `source_row`. Training and validation exclude all 258 distinct IDs found across the archived runs. The [data card](data/README.md) documents the filtering, the reviewed test references and the separate recovery procedure for the early ProofNet/miniF2F experiments.
 
 ## Replay the published comparison
 
@@ -49,7 +83,7 @@ python -m firma.score
 python -m unittest discover -s tests -p "test_release.py" -v
 ```
 
-The scorer uses the bundled [200-row archive](data/comparison.jsonl). No model download, GPU, API credentials or Lean installation is needed. The values below are overall text-overlap scores on a 0–1 scale.
+The scorer uses the bundled [200-row archive](data/history/comparison.jsonl.gz). No model download, GPU, API credentials or Lean installation is needed. The values below are overall text-overlap scores on a 0–1 scale.
 
 | System | Table 3, stored text | Prompt removed, same rows | First occurrence per problem |
 |---|---:|---:|---:|
@@ -68,7 +102,7 @@ python -m pip install -r requirements-model.txt
 python -m unittest discover -s tests -v
 ```
 
-The [GitHub Actions template](ci/tests.yml) runs both test suites when installed under `.github/workflows/`. It is inactive in this release.
+The [GitHub Actions template](ci/tests.yml) runs the test suites when installed under `.github/workflows/`. It is inactive in this release.
 
 The model tests create a tiny random Qwen2 locally. To try a short training run on a pretrained Qwen base, use the following commands. The first run downloads [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B) unless a local base directory is supplied. Allow several GB of memory. These commands test the pipeline and produce no meaningful benchmark estimate.
 
@@ -77,6 +111,8 @@ python train_firma.py --base Qwen/Qwen3-0.6B --limit 2 --batch-size 1 --out runs
 python evaluate_firma.py --checkpoint runs/smoke --limit 2 --max-new-tokens 32 --out runs/smoke-eval
 python -m firma.score --references runs/smoke-eval/references.jsonl --predictions runs/smoke-eval/predictions.jsonl
 ```
+
+New scores include per-ID review flags for missing bodies, unfinished proofs, trailing text and mismatches in domain or logical symbols. These checks never execute predictions. See the [diagnostics](results/PROOFS.md#translation-diagnostics).
 
 For a new experiment omit `--limit`, choose fresh output directories, and set `--epochs` and `--device` explicitly. CPU is the default. The optional `--device cuda --four-bit` path requires a compatible bitsandbytes installation and has not been tested here. Save the base model version with the experiment. Checkpoints contain adapter weights, tokenizer, configuration, split hashes and loss history. They require the same base weights on reload.
 

@@ -9,11 +9,11 @@ from statistics import fmean
 from rouge_score.rouge_scorer import RougeScorer
 from sacrebleu.metrics import BLEU
 
-from .data import DATA, key, pairs, rows
+from .data import DATA, HISTORY, pairs, rows
+from .diagnostics import report as formal_report
+from .history import F2I, I2F, MARKERS, cleaned, extract as extract
 
 METRICS = ("f2i_bleu", "f2i_rouge_l", "i2f_bleu", "i2f_rouge_l")
-F2I, I2F = "formal_to_informal", "informal_to_formal"
-MARKERS = {F2I: "Translate to natural language:", I2F: "Translate to Lean theorem:"}
 BLEU4 = BLEU(tokenize="13a", effective_order=False)
 ROUGE = RougeScorer(["rougeL"], use_stemmer=True)
 
@@ -45,6 +45,9 @@ def summary(scores):
 
 
 def fresh(refs, predictions):
+    refs, predictions = list(refs), list(predictions)
+    if len({r["id"] for r in refs}) != len(refs):
+        raise ValueError("Duplicate reference IDs")
     by_id = {}
     for p in predictions:
         if p["id"] in by_id:
@@ -54,39 +57,14 @@ def fresh(refs, predictions):
         raise ValueError("Prediction IDs must match all reference IDs exactly")
     return {
         **summary([score_pair(r, by_id[r["id"]]) for r in refs]),
+        "formal_checks": formal_report(refs, {i: p[I2F] for i, p in by_id.items()}),
         "empty": {d: sum(not p[d].strip() for p in predictions) for d in MARKERS},
     }
 
 
-def extract(text, source, direction):
-    """Recover a continuation only when the source and delimiter both match."""
-    prefix, marker, tail = text.partition(MARKERS[direction])
-    if not marker or key(prefix) != key(source):
-        raise ValueError("Could not isolate the generated continuation")
-    return tail.strip()
-
-
-def cleaned(record, ref, model):
-    pred = record["models"][model]
-    if model != "FIRMA":
-        return {d: pred[d].strip() for d in MARKERS}
-    result = {}
-    for direction, source in [(F2I, "formal"), (I2F, "informal")]:
-        if (
-            ref["id"] == "lean_workbook_plus_80237"
-            and direction == I2F
-            and MARKERS[I2F] not in pred[direction]
-        ):
-            # Truncated before the separator. No identifiable continuation.
-            result[direction] = ""
-        else:
-            result[direction] = extract(pred[direction], ref[source], direction)
-    return result
-
-
 def archive():
-    refs = {p["id"]: p for p in pairs(DATA / "test.jsonl")}
-    records = list(rows(DATA / "comparison.jsonl"))
+    refs = {p["id"]: p for p in pairs(HISTORY / "test.jsonl.gz")}
+    records = list(rows(HISTORY / "comparison.jsonl.gz"))
     if list(dict.fromkeys(r["id"] for r in records)) != list(refs):
         raise ValueError("Archive/test ordering mismatch")
     result = {}

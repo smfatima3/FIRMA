@@ -23,7 +23,7 @@ The scorer evaluates each reference and candidate separately with SacreBLEU 2.5.
 - **Missing baseline answers.** REAL-Prover had 186 blank forward and 188 blank reverse strings. Their cause cannot be established from saved strings. Check model-specific prompts, decoding, timeouts and task suitability before comparing systems again. The large improvement percentages are not reliable evidence of a model advantage.
 - **Ablations.** The archived 50 rows contain 33 unique problems. The full configuration averages 0.3427. The available variant wrapper delegates both forward and generation directly to its base, bypassing the optional modules. It loads a separate base model for the variants. T5 and BART each have 100 empty outputs and are omitted from the reduced score archive. The reported component effects require a controlled rerun.
 - **Run identity.** The additional 100 saved Lean-Workbook rows span 64 IDs with level counts 49, 9, 38 and 4. These counts differ from the 78, 0, 15 and 7 in Table 8. The appendices also describe different base models and evaluation sources. The release keeps the 100-row file as a separate ID list and makes no claim that it reconstructs Tables 1, 2, 5, 6 or 8.
-- **Formal validity.** The references contain proof holes, and the old verification fallback could accept strings based on formatting. This release reports text overlap only. It does not infer proof success from syntax or run untrusted Lean programs.
+- **Formal validity.** The paper’s historical references contain incomplete proofs. The [new proof collection](PROOFS.md) is evaluated separately from these scores. Fresh evaluations flag suspicious translations without executing generated code.
 
 ## Implementation scope
 

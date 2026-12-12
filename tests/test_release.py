@@ -5,7 +5,7 @@ from pathlib import Path
 from statistics import fmean
 from tempfile import TemporaryDirectory
 
-from firma.data import DATA, ROOT, check_splits, pairs, rows, validate, write_rows
+from firma.data import DATA, HISTORY, ROOT, check_splits, pairs, rows, validate, write_rows
 from firma.legacy import decode_legacy
 from firma.score import F2I, I2F, archive, extract, fresh, metrics
 
@@ -27,7 +27,7 @@ class DataTests(unittest.TestCase):
         reserved = {
             r["id"]
             for name in ("comparison", "ablation", "additional")
-            for r in rows(DATA / f"{name}.jsonl")
+            for r in rows(HISTORY / "comparison.jsonl.gz" if name == "comparison" else DATA / f"{name}.jsonl")
         }
         self.assertEqual(len(reserved), 258)
         for split in ("train", "valid"):
@@ -63,7 +63,7 @@ class DataTests(unittest.TestCase):
         ]
         for text, expected in cases:
             self.assertEqual(
-                structure_issue({"id": "t", "formal": f"theorem t {text} := by sorry"}),
+                structure_issue({"id": "t", "formal": f"theorem t {text}"}),
                 expected,
             )
         flags = [

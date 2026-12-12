@@ -9,6 +9,7 @@
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="archive.js"></script>
+<script defer src="proofs.js"></script>
 <script defer src="page.js"></script>
 </head>
 <body>
@@ -49,23 +50,29 @@
 <div class="segments" aria-label="Translation direction" role="group">
 <button id="f2i" aria-pressed="true">Lean → English</button><button id="i2f" aria-pressed="false">English → Lean</button>
 </div></div>
-<p class="deck">Inspect FIRMA’s saved predictions for 195 problems. Switch direction to see what changes.</p>
+<p class="deck">Explore 195 problems, including 83 with Lean-checked proofs. Switch direction to read each pair, or open the saved answer to see what FIRMA generated.</p>
 <noscript>Enable JavaScript to explore the saved translations.</noscript>
 <div class="viewer">
-<div class="toolbar"><div class="navsteps">
+<div class="toolbar"><select id="filter" aria-label="Filter by verification status"></select><div class="navsteps">
 <button id="prev" aria-label="Previous example"><svg><use href="#arrow"/></svg></button>
 <button id="next" aria-label="Next example"><svg><use href="#arrow"/></svg></button></div>
 <select id="picker" aria-label="Choose a problem"></select>
 <span id="count"></span></div>
+<div class="proofmeta"><span id="status" class="badge"></span><a id="identity"></a></div>
 <div class="panes" aria-live="polite">
 <div><label id="from"></label><div id="source" class="statement"></div></div>
 <div><label id="to"></label><div id="prediction" class="statement"></div></div>
 </div>
 <div class="review" id="review"></div>
-<details id="raw"><summary>Compare with the reference</summary>
-<div class="compare"><label>Reference</label><pre id="target"></pre><label>Saved answer after prompt removal</label><pre id="verbatim"></pre><span id="row"></span></div>
+<details id="proof"><summary>Proof checked by Lean 4.28</summary><pre id="proofCode"></pre></details>
+<details id="counter"><summary id="counterLabel"></summary><pre id="counterCode"></pre></details>
+<details id="raw"><summary>Compare with FIRMA’s saved answer</summary>
+<div class="compare"><label>Original input · statement only</label><pre id="target"></pre>
+<label>FIRMA · archived translation</label><pre id="verbatim"></pre>
+<p id="flags"></p><p id="diagnostic"></p>
+<p class="note">The display omits prompts, unfinished proof bodies and text following them. The paper archive preserves the original strings.</p></div>
 </details></div>
-<p class="note">Examples come from the archived comparison. The first five include reading notes. The Lean keyword <code>sorry</code> marks an unfinished proof.</p>
+<p class="note">The proofs and revised English were added after the paper. Lean checks the formal claims. It cannot certify the English translation. Unproved statements remain review candidates. <a href="Firma.lean" download>Download the Lean source</a> · <a href="https://github.com/smfatima3/FIRMA/blob/main/data/proved.jsonl">Proved pairs</a> · <a href="https://github.com/smfatima3/FIRMA/blob/main/results/PROOFS.md">Verification details</a></p>
 </div></section>
 <section id="method" class="wrap">
 <div class="kicker"><span class="rule"></span>Method</div>
@@ -93,7 +100,7 @@
 <h2>Work with the pairs</h2>
 <p class="explain">The new splits use <a href="https://huggingface.co/datasets/internlm/Lean-Workbook">Lean-Workbook</a>. The test set contains each problem from the archived comparison once. The training and validation splits exclude all identified evaluation problems.</p>
 <div class="counts"><span><b>9,511</b>Training</span><span><b>256</b>Validation</span><span><b>195</b>Test</span></div>
-<div class="actions"><a class="button fill" href="test.jsonl" download="firma-test.jsonl"><svg><use href="#down"/></svg>Test pairs · JSONL</a><a class="button" href="https://github.com/smfatima3/FIRMA">Repository<svg><use href="#external"/></svg></a></div>
+<div class="actions"><a id="testDownload" class="button fill" href="test.jsonl" download="firma-test.jsonl"><svg><use href="#down"/></svg>Test pairs · JSONL</a><a class="button" href="https://github.com/smfatima3/FIRMA">Repository<svg><use href="#external"/></svg></a></div>
 <p class="note">Adapted from internlm/Lean-Workbook under <a href="LICENSE-Apache-2.0.txt">Apache 2.0</a>. Each row includes its original ID and source row number. <a href="data-notes.txt">Data notes</a></p>
 </section>
 <section id="cite" class="wrap">

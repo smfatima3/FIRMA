@@ -53,73 +53,101 @@ if (location.protocol === "file:") {
     const fields = Object.entries({id,formal,informal,source_row});
     return "{" + fields.map(([k,v]) => JSON.stringify(k)+": "+JSON.stringify(v)).join(", ") + "}\n";
   });
-  document.querySelector("a[download]").href = URL.createObjectURL(
+  el("testDownload").href = URL.createObjectURL(
     new Blob(pairs,{type:"application/x-ndjson;charset=utf-8"}));
 }
 
-const notes = [
-  [28,"Cubic functions",
-   "The English keeps the implication and both cubic expressions. The real-number domain is left implicit.",
-   "The model chose ℂ instead of ℝ. Over the complex numbers, 0 and i both map to 0 under x³ + x, so the claim fails."],
-  [12,"Divisibility",
-   "The symbol ↔ requires both directions. The English states only the forward implication.",
-   "The generated statement keeps the integer domain, conjunction and equivalence. Its proof is still missing."],
-  [69,"Quadratic inequalities",
-   "The conclusion is wrong. A real value such as x = 0 satisfies the inequality.",
-   "The statement preserves the real domain and strict inequality. The theorem name differs from the reference."],
-  [172,"The floor function",
-   "The floor is the greatest integer at most the input. Since −√17 lies between −5 and −4, the result is −5.",
-   "The answer changes −5 to −10. Compare the reference to see the mathematical difference."],
-  [13,"A function at zero",
-   "The translation preserves the hypothesis and both possible values of the function at zero.",
-   "The output treats f as an integer. The reference needs a function from natural numbers to natural numbers."]
+const picks = new Map([
+  [28,"Cubic functions"],[12,"Divisibility"],[69,"Quadratic inequalities"],
+  [172,"The floor function"],[13,"A function at zero"],[165,"A false inequality"],
+  [118,"Choosing signs"],[102,"An even integer"],[143,"A harmonic sum"]
+]);
+const all = [...Array.from(picks.keys(),row=>examples.find(e=>e.row===row)),
+             ...examples.filter(e=>!picks.has(e.row))];
+const picker=el("picker"), filter=el("filter");
+const labels={original:"Original statement proved",notation:"Proved after notation repair",
+  revised:"Revised statement proved",open:"Unproved statement",counterexample:"Claim refuted over ℝ"};
+const alerts={domain_symbols:"Number domains differ",logical_symbols:"Logical symbols differ",
+  empty:"No answer recovered",proof_hole:"Unfinished proof",trailing_text:"Trailing text",
+  missing_body:"No assigned proof body"};
+const filters=[
+  ["all","All problems",()=>true],
+  ["proved","Proved",r=>!!r.proof],
+  ["revised","Revised and proved",r=>r.status==="revised"],
+  ["counter","Counterexamples",r=>!!r.counter],
+  ["open","Unproved",r=>r.status==="open"],
+  ["errors","Archive errors",r=>!!r.error],
+  ["domain","Domain flags",r=>r.flags.includes("domain_symbols")]
 ];
-const picks = new Map(notes.map(x=>[x[0],x]));
-const ordered = [...notes.map(n=>examples.find(e=>e.row===n[0])), ...examples.filter(e=>!picks.has(e.row))];
-const picker=el("picker");
-ordered.forEach((e,i)=>picker.add(new Option(picks.get(e.row)?.[1] || "Lean-Workbook · "+e.id.split("_").pop(),i)));
-let idx=0,reverse=false;
-function show(id, text, lean) {
-  const field = el(id);
-  field.classList.toggle("code",lean);
-  if (lean) text=text.replace(/^(theorem \S+) /,"$1\n  ").replace(/\s+:=\s+by sorry$/, " := by sorry");
-  else if (picks.has(ordered[idx].row)) {
-    text=text.replaceAll("$","").replaceAll("_1","₁").replaceAll("_2","₂").replaceAll("^3","³").replaceAll("^2","²")
-      .replaceAll("\\sqrt{17}","√17").replaceAll("\\sqrt","√").replaceAll("\\lfloor","⌊").replaceAll("\\rfloor","⌋")
-      .replaceAll("\\mathbb{R}","ℝ").replaceAll("\\in","∈").replaceAll("\\{","{").replaceAll("\\}","}")
-      .replaceAll("\\ge","≥").replaceAll("\\le","≤").replaceAll("\\Leftrightarrow"," ⇔ ")
-      .replaceAll("\\begin{cases}8|n \\ 5|n \\end{cases}","8 ∣ n and 5 ∣ n").replaceAll("40|n","40 ∣ n").replaceAll("\\ "," ");
-  }
-  field.textContent=text.trim()||"No recoverable answer.";
+for(const [value,label,match] of filters){
+  filter.add(new Option(label+" ("+all.filter(e=>match(reviews[e.id])).length+")",value));
 }
-function render(){
-  const e=ordered[idx],note=picks.get(e.row);
+let list=all, idx=0, reverse=false;
+function selectRows(row) {
+  const match=filters.find(([value])=>value===filter.value)[2];
+  list=all.filter(e=>match(reviews[e.id]));
+  picker.replaceChildren();
+  for(const e of list){
+    picker.add(new Option("Row "+e.row+" · "+(picks.get(e.row)||"Lean-Workbook "+e.id.split("_").pop()),e.row));
+  }
+  idx=Math.max(0,list.findIndex(e=>e.row===row));
+}
+function display(id, text, lean){
+  el(id).classList.toggle("code",lean);
+  el(id).textContent=text;
+}
+function render(reset=true){
+  const e=list[idx], r=reviews[e.id];
   picker.selectedIndex=idx;
-  el("count").textContent=(idx+1)+" / "+ordered.length;
-  el("from").textContent=reverse?"English · input":"Lean 4 · input";
-  el("to").textContent=reverse?"Lean 4 · FIRMA output":"English · FIRMA output";
+  el("count").textContent=(idx+1)+" / "+list.length;
+  el("from").textContent=reverse?"Mathematical English":"Lean 4 · statement";
+  el("to").textContent=reverse?"Lean 4 · statement":"Mathematical English";
   el("f2i").setAttribute("aria-pressed",String(!reverse));
   el("i2f").setAttribute("aria-pressed",String(reverse));
-  show("source",reverse?e.informal:e.formal,!reverse);
-  show("prediction",reverse?e.i2f:e.f2i,reverse);
-  const flag = {lean_workbook_plus_43618:"The source theorem is missing a declaration colon. This original reference is preserved for score replay.",lean_workbook_plus_62586:"The source includes a stray @above marker. This original reference is preserved for score replay."}[e.id];
-  el("review").hidden=!note && !flag;
-  if(flag) el("review").textContent=flag;
-  if(note){
-    const title=document.createElement("strong");
-    title.textContent="What to notice";
-    el("review").replaceChildren(title,document.createTextNode(note[reverse?3:2]));
+  display("source",reverse?e.informal:e.formal,!reverse);
+  display("prediction",reverse?e.formal:e.informal,reverse);
+  el("status").textContent=labels[r.status];
+  el("status").className="badge "+r.status;
+  el("identity").textContent="Row "+e.row+" · "+e.id;
+  el("identity").href="#row-"+e.row;
+  el("review").hidden=!r.note;
+  el("review").textContent=r.note||"";
+  el("proof").hidden=!r.proof;
+  el("proofCode").textContent=r.proof||"";
+  el("counter").hidden=!r.counter;
+  el("counterCode").textContent=r.counter||"";
+  el("counterLabel").textContent=e.row===28?"Counterexample over ℂ":"Counterexample over ℝ";
+  el("target").textContent=reverse?e.oldEnglish:e.oldLean;
+  el("verbatim").textContent=(reverse?e.i2f:e.f2i)||"No answer recovered.";
+  el("flags").textContent=reverse ? r.flags.map(f=>alerts[f]).join(" · ") : "";
+  el("diagnostic").textContent=r.error?"Original Lean diagnostic — "+r.error:"";
+  if(reset){
+    el("proof").open=!!r.proof;
+    el("counter").open=!r.proof;
+    el("raw").open=false;
   }
-  el("target").textContent=reverse?e.formal:e.informal;
-  el("verbatim").textContent=(reverse?e.i2f:e.f2i)||"No recoverable answer.";
-  el("row").textContent="Comparison row "+e.row+" · "+e.id;
 }
-picker.onchange=()=>{idx=picker.selectedIndex;render()};
-el("prev").onclick=()=>{idx=(idx+ordered.length-1)%ordered.length;render()};
-el("next").onclick=()=>{idx=(idx+1)%ordered.length;render()};
-el("f2i").onclick=()=>{reverse=false;render()};
-el("i2f").onclick=()=>{reverse=true;render()};
-render();
+function move(index){
+  idx=(index+list.length)%list.length;
+  render();
+  history.replaceState(null,"","#row-"+list[idx].row);
+}
+function deepLink(){
+  const match=location.hash.match(/^#row-(\d+)$/);
+  if(!match || !examples.some(e=>e.row===Number(match[1])))return;
+  filter.value="all";selectRows(Number(match[1]));render();
+  el("explore").scrollIntoView({behavior:"instant"});
+}
+picker.onchange=()=>move(picker.selectedIndex);
+filter.onchange=()=>{selectRows(list[idx].row);move(idx)};
+el("prev").onclick=()=>move(idx-1);
+el("next").onclick=()=>move(idx+1);
+el("f2i").onclick=()=>{reverse=false;render(false)};
+el("i2f").onclick=()=>{reverse=true;render(false)};
+el("identity").onclick=()=>{history.replaceState(null,"","#row-"+list[idx].row);return false};
+selectRows(28);render();deepLink();
+window.addEventListener("hashchange",deepLink);
+
 
 function plot(clean){
   el("stored").setAttribute("aria-pressed",String(!clean));

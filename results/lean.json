@@ -1,0 +1,417 @@
+{
+  "verifier": "AXLE",
+  "environment": "lean-4.28.0",
+  "request_id": "e500c4c5-05ac-4670-a7de-f8c8a715f75e",
+  "sha256": "c723aa1bcbbd0b971963284876f0c3d992e606c5a2940120bc792e1c39a1fa0c",
+  "errors": 0,
+  "failed_declarations": [],
+  "warnings": [
+    "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+    "unused variable `ha`",
+    "unused variable `h`",
+    "unused variable `h`",
+    "unused variable `ha`",
+    "unused variable `hb`",
+    "unused variable `h`",
+    "unused variable `ha`"
+  ],
+  "axioms": {
+    "lean_workbook_plus_8738": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "cubic_not_injective_complex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_5399": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_29010": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_65923": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_5441": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_1031": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_1263": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_5456": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_6366": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_6373": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_6629": [
+      "propext"
+    ],
+    "lean_workbook_plus_6938": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_7236": [
+      "propext"
+    ],
+    "lean_workbook_plus_9919": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_11093": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_12670": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_14673": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_15188": [
+      "propext"
+    ],
+    "lean_workbook_plus_15864": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_15958": [
+      "propext",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_16474": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_16613": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_17443": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_18562": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_23841": [
+      "propext",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_24916": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_24949": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_25788": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_29281": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_29636": [
+      "propext"
+    ],
+    "lean_workbook_plus_29800": [
+      "propext",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_30088": [
+      "propext",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_31615": [
+      "propext",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_32004": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_33526": [
+      "propext",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_33783": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_34137": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_34371": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_37435": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_37830": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_40170": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_40829": [],
+    "lean_workbook_plus_41280": [
+      "propext"
+    ],
+    "lean_workbook_plus_42255": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_42805": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_43618": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_46069": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_46338": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_47302": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_47346": [
+      "propext",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_48427": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_48533": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_48825": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_49099": [
+      "propext"
+    ],
+    "lean_workbook_plus_49259": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_49857": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_50128": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_50338": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_51867": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_53425": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_53539": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_53900": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_53984": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_55030": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_55874": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_56586": [
+      "propext",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_57279": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_58382": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_58886": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_59156": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "counterexample_59662": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_62586": [],
+    "lean_workbook_plus_65968": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_67890": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_68270": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_71974": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_74095": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_74363": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_74744": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_74798": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_77210": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_79556": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_79778": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_workbook_plus_81491": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
