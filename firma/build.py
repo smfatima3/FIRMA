@@ -104,6 +104,11 @@ def build(path, folder):
                 "Let p be prime and m an integer. The product mp is the square "
                 "of a natural number if and only if it is the square of an integer."
             )
+        if item["id"] == "lean_workbook_plus_13305":
+            item["informal"] = (
+                "For natural numbers x and y, if x + y = 27 and x − y = 1, "
+                "then x = 14 and y = 13."
+            )
     excluded = [set(x) for x in zip(*(keys(index[i]) for i in reserved))]
     dropped["other_reserved"] = len(reserved) - len(test)
     eligible = []

@@ -35,6 +35,35 @@ def check_axioms(results, names):
             raise ValueError(f"Unexpected axiom for {name}")
 
 
+def check_open(refs, audit):
+    """Match each unproved proposition to its recorded Lean type check."""
+    record = json.loads((ROOT / "results/statements.json").read_text(encoding="utf-8"))
+    text = (ROOT / "docs/Statements.lean").read_text(encoding="utf-8")
+    if record["errors"] or hashlib.sha256(text.encode()).hexdigest() != record["sha256"]:
+        raise ValueError("Type check record is stale")
+    lines = text.splitlines()
+    checks = record["comparison_row_by_line"]
+    pending = [(r, a) for r, a in zip(refs, audit, strict=True) if a["status"] == "open"]
+    if len(pending) != record["checks"] or len(checks) != len(pending):
+        raise ValueError("Incomplete statement checks")
+    ordered = sorted(checks.items(), key=lambda x: int(x[0]))
+    for (ref, item), (start, row) in zip(pending, ordered, strict=True):
+        body = ref["formal"].removeprefix("theorem " + ref["id"]).strip()
+        depth = 0
+        for i, ch in enumerate(body):
+            if ch == ":" and not depth:
+                break
+            depth += int(ch in "([{") - int(ch in ")]}")
+        else:
+            raise ValueError("Missing proposition")
+        binders, goal = body[:i].strip(), body[i + 1:].strip()
+        expr = (f"∀ {binders}, " if binders else "") + goal
+        expected = f"#check ({expr})".splitlines()
+        line = int(start) - 1
+        if row != item["row"] or lines[line:line + len(expected)] != expected:
+            raise ValueError(f"Changed proposition at comparison row {row}")
+
+
 def verify(run_lean=False):
     text = LEAN.read_text(encoding="utf-8")
     codes = declarations(text)
@@ -56,6 +85,7 @@ def verify(run_lean=False):
     raw = pairs(HISTORY / "test.jsonl.gz")
     audit = list(rows(DATA / "verification.jsonl"))
     proved = {r["id"]: r for r in pairs(DATA / "proved.jsonl")}
+    check_open(refs, audit)
     used = []
     for r, original, record in zip(refs, raw, audit, strict=True):
         name = r["id"]
@@ -72,6 +102,11 @@ def verify(run_lean=False):
                     or item["source_row"] != r["source_row"]
                     or key(codes[name].split(":= by\n  ", 1)[0]) != key(r["formal"])):
                 raise ValueError(f"Proof mismatch for {name}")
+            if record["status"] == "notation":
+                normalized = source.replace(" in Finset.", " ∈ Finset.")
+                normalized = normalized.replace("π", "Real.pi").replace(": choose n", ": Nat.choose n")
+                if key(normalized) != key(r["formal"]):
+                    raise ValueError(f"Change exceeds a notation repair for {name}")
             if record["status"] == "original" and key(r["formal"]) != key(source):
                 raise ValueError(f"Changed statement counted as original for {name}")
             if record["status"] not in {"original", "notation", "revised"}:

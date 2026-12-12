@@ -66,7 +66,7 @@ const all = [...Array.from(picks.keys(),row=>examples.find(e=>e.row===row)),
              ...examples.filter(e=>!picks.has(e.row))];
 const picker=el("picker"), filter=el("filter");
 const labels={original:"Original statement proved",notation:"Proved after notation repair",
-  revised:"Revised statement proved",open:"Unproved statement",counterexample:"Claim refuted over ℝ"};
+  revised:"Revised statement proved",open:"Type checked · unproved",counterexample:"Claim refuted over ℝ"};
 const alerts={domain_symbols:"Number domains differ",logical_symbols:"Logical symbols differ",
   empty:"No answer recovered",proof_hole:"Unfinished proof",trailing_text:"Trailing text",
   missing_body:"No assigned proof body"};

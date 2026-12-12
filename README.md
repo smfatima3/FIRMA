@@ -42,6 +42,8 @@ The [explorer](https://smfatima3.github.io/FIRMA/#explore) covers all 195 compar
 | Real interpretation refuted by a counterexample | 1 |
 | Still unproved | 111 |
 
+The 111 open propositions [passed a separate type check](docs/Statements.lean). Establishing their truth and reviewing their English translations remain open tasks.
+
 The 83 proofs and two counterexamples were written and checked after publication. One counterexample shares row 28 with a proof. These counts describe the reference collection. They do not measure FIRMA’s accuracy. Use [proved.jsonl](data/proved.jsonl) for complete proofs and [verification.jsonl](data/verification.jsonl) for per-problem decisions. Training, validation and test pairs contain statements without proof bodies.
 
 ```bash
@@ -55,6 +57,7 @@ These commands check the stored verification record and dataset integrity using 
 lake update
 lake exe cache get
 python -m firma.proofs --lean
+lake env lean docs/Statements.lean
 ```
 
 ## Start with the data

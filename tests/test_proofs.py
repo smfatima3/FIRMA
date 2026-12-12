@@ -45,7 +45,7 @@ class ProofTests(unittest.TestCase):
             for pair in pairs(DATA / (split + ".jsonl")):
                 self.assertIsNone(HOLE.search(pair["formal"]))
         self.assertEqual(statement("theorem t : True   :=  by sorry"), "theorem t : True")
-        for name in ("index.html", "page.js", "archive.js", "proofs.js", "Firma.lean"):
+        for name in ("index.html", "page.js", "archive.js", "proofs.js", "Firma.lean", "Statements.lean"):
             self.assertIsNone(HOLE.search((ROOT / "docs" / name).read_text(encoding="utf-8")))
 
     def test_history_preserved(self):
@@ -61,6 +61,17 @@ class ProofTests(unittest.TestCase):
     def test_offline_proof_payload(self):
         for file, generate in (("proofs.js", proofs.payload), ("archive.js", site.payload)):
             self.assertEqual(generate(), (ROOT / "docs" / file).read_text(encoding="utf-8"))
+
+    def test_open_statement_type_check(self):
+        refs = pairs(DATA / "test.jsonl")
+        audit = list(rows(DATA / "verification.jsonl"))
+        self.assertEqual(sum(r["status"] == "open" for r in audit), 111)
+        proofs.check_open(refs, audit)
+        example = next(r for r in refs if r["id"] == "lean_workbook_plus_36135")
+        self.assertIn("Finset.Icc (2 : ℕ) 1007", example["formal"])
+        example["formal"] = example["formal"].replace("(2 : ℕ)", "2")
+        with self.assertRaises(ValueError):
+            proofs.check_open(refs, audit)
 
     def test_diagnostics(self):
         ref = "theorem t (x : ℝ) : x = 0 ↔ 0 = x"

@@ -25,7 +25,7 @@ Row 28 counts once under `original`. Its second declaration refutes the model’
 | 22 | Included the missing numerical sum 12,402 |
 | 102 | Required an integer witness for evenness instead of allowing any real half |
 | 110 | Bound a real variable and repaired a missing declaration colon |
-| 118 | Grouped the sign constraint so the bound must hold for every choice of the first disjunct |
+| 118 | Grouped the sign constraint so the bound must hold for the chosen signs |
 | 143 | Used real fractions and summed from 1 through n |
 
 The English in the proved pairs describes the formal claim. This can be narrower than the original task. In row 71 a single exponent satisfies the formal statement, while the source asks for infinitely many. In row 44 the theorem only establishes positivity of a modulus. The source asks for its full range. These limitations are marked in the explorer. Lean checks neither translation fidelity nor whether a problem is well posed.
@@ -33,6 +33,8 @@ The English in the proved pairs describes the formal claim. This can be narrower
 ## Translation diagnostics
 
 The original 195 reference declarations were screened in four batches with `import Mathlib` and `set_option autoImplicit false`, allowing their original unfinished bodies for this diagnostic only. Lean emitted errors on 47 distinct IDs, 33 of which first failed on obsolete finite-sum or product notation. The ledger records the first diagnostic per affected ID. An error-free declaration in that screen gives no proof credit.
+
+For the 111 remaining open items, [Statements.lean](../docs/Statements.lean) asks Lean to elaborate the propositions using `#check`. All 111 type checks completed without errors. The [record](statements.json) maps source lines to comparison rows. To repeat this diagnostic after setting up Lake, run `lake env lean docs/Statements.lean`. Unused hypothesis warnings are expected in a type-only check. This step makes no claim about truth or equivalence to English.
 
 On the first saved reverse answer per ID, after removing the input prompt, the following review flags can overlap.
 
@@ -45,6 +47,6 @@ On the first saved reverse answer per ID, after removing the input prompt, the f
 | No assignment token | 19 |
 | No recoverable answer | 1 |
 
-[The checks](../firma/diagnostics.py) compare explicit symbols, including number-type names and logical connectives. A type inferred by Lean can trigger a flag, while a changed constant or a swapped variable can go undetected. Fresh prediction reports include counts and IDs. An empty flag list does not certify a proof.
+[The checks](../firma/diagnostics.py) compare explicit symbols, including number-type names and logical connectives. A missing body is expected for a statement-only translation. A type inferred by Lean can trigger a flag, while a changed constant or a swapped variable can go undetected. Fresh prediction reports include counts and IDs. An empty flag list does not certify a proof.
 
 These are post-publication checks on a public test set. No checkpoint was retrained. The proof selection was guided by feasibility and is unsuitable for estimating model success. The [paper comparison](AUDIT.md) continues to use the original historical inputs.

@@ -28,7 +28,7 @@ The builder applies the following procedure.
 4. Exclude exact matches on either side against reserved or previously accepted examples. The comparison normalizes Unicode to NFC, collapses whitespace and ignores the theorem name on the formal side. It does not detect all paraphrases, equivalent formulae or pretraining overlap.
 5. Assign 256 validation problems and the remainder to training. [manifest.json](manifest.json) records counts, exclusions, the pinned revision and SHA-256 checksums.
 
-The active test split applies the edits in `verification.jsonl` after split selection. For example, row 110 now binds the polynomial variable, and row 170 drops an unrelated forum marker. Training ID `lean_workbook_plus_63077` now has a translation of its proposition in place of a forum reply. All three translation splits omit unfinished proof bodies. Entries marked `proved` upstream describe the source dataset. Only the separate proof collection has passed the checks recorded here. The public test set is unsuitable as a blind benchmark.
+The active test split applies the edits in `verification.jsonl` after split selection. For example, row 110 now binds the polynomial variable, and row 170 drops an unrelated forum marker. Training ID `lean_workbook_plus_63077` now has a translation of its proposition in place of a forum reply. ID `lean_workbook_plus_13305` omits an unrelated parenthetical comment. All three translation splits omit unfinished proof bodies. Entries marked `proved` upstream describe the source dataset. Only the separate proof collection has passed the checks recorded here. The public test set is unsuitable as a blind benchmark.
 
 ## Rebuild and verify
 
