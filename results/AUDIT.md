@@ -27,7 +27,7 @@ The scorer evaluates each reference and candidate separately with SacreBLEU 2.5.
 
 ## Implementation scope
 
-The public repository started at commit `661b47207c952042b069a5f47ab771cf1d9f1b66` with only a README and MIT license. The local research scripts contained multiple training and evaluation variants. The ablation entry point refers to `firma_model_lean.py` and `train_firma_lean.py`. Those files and the trained 2025 checkpoint were unavailable. The current code reconstructs a smaller experiment using the available Qwen/LoRA and bidirectional training design.
+The public repository started at commit `661b47207c952042b069a5f47ab771cf1d9f1b66` with only a README and MIT license. The local research scripts contained multiple training and evaluation variants. The ablation entry point refers to `firma_model_lean.py` and `train_firma_lean.py`. Both scripts have since been recovered from the [original submission](../legacy/submission/). The trained 2025 checkpoint remains unavailable. The [historical code tests](LEGACY.md) reproduce a disconnected router, overlapping data splits on controlled inputs and silent fallback behavior. The recovered source alone cannot identify which version or settings produced the paper’s exact results. The current code reconstructs a smaller experiment using the available Qwen/LoRA and bidirectional training design.
 
 | Legacy behavior observed | Current implementation |
 |---|---|

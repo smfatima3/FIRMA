@@ -55,6 +55,8 @@ Omitting `--out` rebuilds the bundled splits and manifest in place. The builder 
 
 ## Recover the earlier experiment separately
 
+The [2025 export](../legacy/submission/math_alignment_dataset/) is now preserved with [the original code](../legacy/README.md). All three early split files match their [recovered Mini copies](../legacy/recovered/mini/math_alignment_dataset/) byte for byte. They contain the historical input text, including incomplete proofs and inconsistent encodings. They are separate from the active translation and proof splits. The procedure below reconstructs a reviewed subset using pinned public sources. See the [historical test report](../results/LEGACY.md) for what was checked.
+
 The earlier 702-row training export used inconsistent escaping, included unrelated text and paired some questions with different theorems. Its exact origin cannot be established from the export alone. The [AI4M ranked corpus](https://huggingface.co/datasets/AI4M/less-proofnet-lean4-ranked) is named in the paper, but its raw text is not distributed here.
 
 The [legacy map](legacy-map.jsonl) identifies rows with a unique joint match on decoded theorem name and whitespace-normalized English in [UDACA/proofnet-v2-lean4](https://huggingface.co/datasets/UDACA/proofnet-v2-lean4/tree/46b2264c163cb178f441ebafb1c32d5d04bc27ce). A name alone is ambiguous. The map selects 182 distinct matches, marks 175 repeats, rejects 337 conflicting pairings and leaves eight rows unresolved. The repair substitutes both fields from that upstream Lean 4 record. Matching by name and text does not certify the original Lean code.

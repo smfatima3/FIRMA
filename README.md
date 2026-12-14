@@ -4,9 +4,9 @@
 
 Maryam Fatima · MathNLP 2025 · Suzhou, China · pp. 62–76
 
-[Paper](https://aclanthology.org/2025.mathnlp-main.5.pdf) · [Project page](https://smfatima3.github.io/FIRMA/) · [Dataset](data/README.md) · [Evaluation audit](results/AUDIT.md) · [Test record](results/VALIDATION.md) · [Citation](#citation)
+[Paper](https://aclanthology.org/2025.mathnlp-main.5.pdf) · [Project page](https://smfatima3.github.io/FIRMA/) · [Dataset](data/README.md) · [Original code](#original-code-and-recovered-experiments) · [Evaluation audit](results/AUDIT.md) · [Test record](results/VALIDATION.md) · [Citation](#citation)
 
-FIRMA studies translation between Lean theorem statements and mathematical English. This repository contains archived model outputs, a script that reproduces the scores from those outputs, a new data split, and a trainable reconstruction. The original trained checkpoint is unavailable. The reconstruction has its own configuration and evaluation path.
+FIRMA studies translation between Lean theorem statements and mathematical English. This repository contains the [original submission and recovered files](legacy/README.md), a [replay of the published scores](#replay-the-published-comparison), [Lean-checked reference proofs](results/PROOFS.md) and a [trainable reconstruction](#train-and-evaluate-the-reconstruction). The original trained checkpoint is unavailable.
 
 ## A theorem with a checked proof
 
@@ -96,6 +96,16 @@ The scorer uses the bundled [200-row archive](data/history/comparison.jsonl.gz).
 
 **Interpretation matters.** The paper column includes prompts in FIRMA’s saved predictions. The other columns are diagnostic rescores of existing text. One FIRMA continuation could not be isolated. REAL-Prover returned 374 empty strings in 400 directions. These runs cannot establish a fair comparative advantage or prove mathematical correctness. See the [full analysis](results/AUDIT.md) and [machine-readable results](results/rescore.json).
 
+## Original code and recovered experiments
+
+[2025 submission](legacy/submission/) · [Recovered files](legacy/recovered/) · [Original 53 commits](https://github.com/smfatima3/FIRMA/commits/codex/anonymous-history/) · [Test findings](results/LEGACY.md)
+
+The original [Lean model](legacy/submission/firma_model_lean.py) and [training script](legacy/submission/train_firma_lean.py) are available alongside the [Phase 1 notebook](legacy/submission/Phase1_scripts/Phase_1.ipynb), [historical data](legacy/submission/math_alignment_dataset/) and [baseline reports](legacy/recovered/phase1_results/baseline_output_complete/evaluation_results/). The [archive guide](legacy/README.md) identifies all 28 final files and 17 recovered paths.
+
+**Use the historical code with care.** In a CPU test with a small random Qwen2, the original Lean wrapper returned the base model’s translation logits, and its router received no gradients. The original split logic also produced overlapping training and evaluation IDs on synthetic data. These checks expose failure modes. They do not establish how often they occurred in the published experiments.
+
+Run `python -B legacy/checks.py` to check the archive and `python -B legacy/checks.py --model` for the CPU probes. The original trained checkpoint remains unavailable. The training instructions below use the separately maintained reconstruction.
+
 ## Train and evaluate the reconstruction
 
 The training path pairs a Qwen causal language model with LoRA, a direction embedding, causal attention on the source, a learned four-expert router and an auxiliary complexity loss. Prompts and padding are excluded from the translation loss. A pair that exceeds the token budget is logged and omitted in both directions. Missing data, failed generation and non-finite losses stop the run.
@@ -146,4 +156,4 @@ To refresh the offline archive after an approved data change, run `python -m fir
 
 ## Licenses and attribution
 
-The software uses the [MIT license](LICENSE). Lean-Workbook material follows its [Apache 2.0 license](data/LICENSE-Apache-2.0.txt). See the [data card](data/README.md) for source revisions, changes and attribution. [Manrope](docs/fonts/Manrope-LICENSE.txt) and [DM Serif Display](docs/fonts/DMSerifDisplay-LICENSE.txt) are bundled under the SIL Open Font License. Model weights are obtained separately under their upstream terms.
+The software uses the [MIT license](LICENSE). The [archived code](legacy/submission/LICENSE) retains its original notice. Lean-Workbook material follows its [Apache 2.0 license](data/LICENSE-Apache-2.0.txt). See the [data card](data/README.md) for source revisions, changes and attribution. [Manrope](docs/fonts/Manrope-LICENSE.txt) and [DM Serif Display](docs/fonts/DMSerifDisplay-LICENSE.txt) are bundled under the SIL Open Font License. Model weights are obtained separately under their upstream terms.

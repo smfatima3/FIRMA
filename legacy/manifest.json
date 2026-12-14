@@ -1,0 +1,473 @@
+{
+  "source": "anonymous-gihub99/FIRMA",
+  "source_head": "dc08de39345267ecae8b9ec5e732044f52782f05",
+  "history_branch": "codex/anonymous-history",
+  "source_root_tree": "525eb1c4c39bf3435d260fd309a2bca53d0014a9",
+  "commits": [
+    "dc08de39345267ecae8b9ec5e732044f52782f05",
+    "145a42551e4b0874552b7cf07d6d2f1e2f577043",
+    "fd34c98e148e7638ffe576c1386349f69a6e816c",
+    "291a2e8f637ec481f2a9c6300e04930fd39e2f49",
+    "a1967c76b52a78060fe2f95293bef70729b91bbc",
+    "71c2152c9139775d0b0953a6f8ed8535ea07d858",
+    "7a33c54c57b882d447e54f822f4bcdb424b551c1",
+    "79a9a40498d5992de7b83e40acc2e1918cd7fa94",
+    "bfcea764a7ca389b93537e201c575b71d76f0b5c",
+    "2b964bbd5785b6aa6b8a0f0f5a9bdd52c04b807a",
+    "d72606f25d23414aaf4277356e76046ad219b47a",
+    "4ecacc99a3974bf5c1a5ed941465c93df5b31a1f",
+    "83762b98aa44f09e4d2e7afd56ca37477c801d0c",
+    "bf437338f453f091a39a7f71b1b563de98d0179d",
+    "57cc04ef8ecf6aa8555fc5cb2a9039b422e9fdd0",
+    "3e819b4158c412c1a7f9556925b29890d5d947c6",
+    "d7c77a39541e42922752d932081862caeba2d032",
+    "9e5c09c7c234da334cd8d451581360270d4a87a7",
+    "5d6884f34ebcdf5e8a6137d5ed6afd077c955f78",
+    "97dab65171df6f6238a08af8a93ceb6c2e79205a",
+    "8cc2b7ac9ecef39fa891f351b6d21114bae09cfb",
+    "334436b1e632d2023222f33d2c2dd86ddb3d17ec",
+    "62797ca925ac94d97c02509386f3829cbce17711",
+    "25a3248689b5255693b58c8e6acee86487d5d1a9",
+    "d23d548b205781c8518343aaa551bac17d19d97a",
+    "919ad39a9932811e3868af9de2d81aba3c58190d",
+    "cfabdbaefa4e0954b3219fc8eb871ffc0087e5d7",
+    "e6b22270a53f48e22c3b97d0fdba337340d427e6",
+    "1f1f00d45c1d89b4b3369ed4e1e94e4bd7c98167",
+    "47c828595a63a843144cf04f32a571749a2b32be",
+    "9721f0d6bb0a7fb223dfb474d08668d2a4fba08a",
+    "9e4f9eeb1f833eab89c6324c30db1432ebcab779",
+    "c4b52d38e9f5d230a59b0e33b5341733c38b3128",
+    "5614a97504162eb8ca736186171fc330b791c4eb",
+    "0281cce9f2db0c55ec9b8d364dd09032e07bf872",
+    "4ddbfbbd39120725290fdc3674ece3d0df3e8301",
+    "299a0dda4c13523f6ff2cf39c69a33715cedbaea",
+    "2c110a7c320fee2be569ffa8838560ca322ca430",
+    "36b140af16678b1c8726f20496173e9b51f97c4a",
+    "af38ca594d5620c8729e8aeef535f4102bbcec43",
+    "3d7001e2e01d2c9bc4f9bd49d229a8db936c2b25",
+    "11f23b68a881cf421747328ca567ab04379a3cb8",
+    "7cbcdd045c2b4a758c5edbbf550ff907a7d068c1",
+    "afc5bdff0b3aa0d79a239f444b7033ecfa2fea52",
+    "7b9e57194d8b85b782a1fad2d172e0df6fe29600",
+    "2e6d46628c86212787cbad695728c9229fa4f907",
+    "5ba468d751c846f64e710c2b9b17061714d56693",
+    "8fbfe8addf75f53cb548c56ec5e5cd293ccf97be",
+    "61bdffc80fa69a92365d98d4d1cb14c9c3ac98b4",
+    "05a7b2fd2a7788c117666b9a671f2f50c3ba4c50",
+    "87877ac5281a52b97b71d1b3b2a50e90fa09ff15",
+    "3470a7d2994ac005c1e773d75051e25f249dd354",
+    "6c6955ba095b76f9b60101774e707096e4fca025"
+  ],
+  "paths": [
+    {
+      "path": "recovered/figures/index.txt",
+      "source_path": "figures/index.txt",
+      "source_commit": "334436b1e632d2023222f33d2c2dd86ddb3d17ec",
+      "mode": "100644",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "recovered/final/index.html",
+      "source_path": "final/index.html",
+      "source_commit": "83762b98aa44f09e4d2e7afd56ca37477c801d0c",
+      "mode": "100644",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "recovered/math_alignment_dataset/index.html",
+      "source_path": "math_alignment_dataset/index.html",
+      "source_commit": "05a7b2fd2a7788c117666b9a671f2f50c3ba4c50",
+      "mode": "100644",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "recovered/mini/firma_mini.py",
+      "source_path": "mini/firma_mini.py",
+      "source_commit": "5d6884f34ebcdf5e8a6137d5ed6afd077c955f78",
+      "mode": "100644",
+      "blob": "62cb8adc0e99f446eabef5b9b875bb8f967d4da3",
+      "sha256": "bb863b004de89f90f41f53c25ff7f0ccace2e9166aa1befa50dd8ec95cd2f2d2",
+      "size": 12413
+    },
+    {
+      "path": "recovered/mini/index.html",
+      "source_path": "mini/index.html",
+      "source_commit": "299a0dda4c13523f6ff2cf39c69a33715cedbaea",
+      "mode": "100644",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "recovered/mini/math_alignment_dataset/index.html",
+      "source_path": "mini/math_alignment_dataset/index.html",
+      "source_commit": "5d6884f34ebcdf5e8a6137d5ed6afd077c955f78",
+      "mode": "100644",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "recovered/mini/math_alignment_dataset/test_clean.json",
+      "source_path": "mini/math_alignment_dataset/test_clean.json",
+      "source_commit": "5d6884f34ebcdf5e8a6137d5ed6afd077c955f78",
+      "mode": "100644",
+      "blob": "4d99e98abea86ea409f5dc0e259d8147cb4edfe3",
+      "sha256": "38be15c63607e406a1b7de70a68d42d4eab71ca1a907a162658982c95d11ab1d",
+      "size": 96351
+    },
+    {
+      "path": "recovered/mini/math_alignment_dataset/train_clean.json",
+      "source_path": "mini/math_alignment_dataset/train_clean.json",
+      "source_commit": "5d6884f34ebcdf5e8a6137d5ed6afd077c955f78",
+      "mode": "100644",
+      "blob": "5c52e7555a187b2cd8dfa812218df26a14cef7c5",
+      "sha256": "525bdbd64692e6aab59d59cfcb38ddd9830d6c59fa4a7254c56547abe63a9a94",
+      "size": 967602
+    },
+    {
+      "path": "recovered/mini/math_alignment_dataset/valid_clean.json",
+      "source_path": "mini/math_alignment_dataset/valid_clean.json",
+      "source_commit": "5d6884f34ebcdf5e8a6137d5ed6afd077c955f78",
+      "mode": "100644",
+      "blob": "fb02855e8c5e5e7d71bd2407679e7c7f8a536355",
+      "sha256": "445fb54302820070c9b7303c29763f64c4cc4b0d086490255631d2550b6a3142",
+      "size": 92988
+    },
+    {
+      "path": "recovered/phase1_results/baseline_output_complete/evaluation_results/all_results.json",
+      "source_path": "phase1_results/baseline_output_complete/evaluation_results/all_results.json",
+      "source_commit": "9e5c09c7c234da334cd8d451581360270d4a87a7",
+      "mode": "100644",
+      "blob": "cdccaf3612bec8620a3383deee4209b52d351992",
+      "sha256": "746e68f28d96ea3aa32519d9bbebdaed0ddce280db8bc895c622313fb4793bef",
+      "size": 1567
+    },
+    {
+      "path": "recovered/phase1_results/baseline_output_complete/evaluation_results/api_baseline_results.json",
+      "source_path": "phase1_results/baseline_output_complete/evaluation_results/api_baseline_results.json",
+      "source_commit": "9e5c09c7c234da334cd8d451581360270d4a87a7",
+      "mode": "100644",
+      "blob": "134b0830cd72f442ece2d270e6317e5ce1c4e501",
+      "sha256": "dc3d6090d0879dea62d12f1d04fecc17b90946ee3aaf21a93a702ebe78bbe9fd",
+      "size": 462
+    },
+    {
+      "path": "recovered/phase1_results/baseline_output_complete/evaluation_results/direct_finetuning_ddp_results.json",
+      "source_path": "phase1_results/baseline_output_complete/evaluation_results/direct_finetuning_ddp_results.json",
+      "source_commit": "9e5c09c7c234da334cd8d451581360270d4a87a7",
+      "mode": "100644",
+      "blob": "b2c53951bbab98a431677f305f28e562a5b4454a",
+      "sha256": "8ec65c72bb5a34c8631e731260acb348a347ccc72924ab83af73577cd6f65d61",
+      "size": 459
+    },
+    {
+      "path": "recovered/phase1_results/baseline_output_complete/evaluation_results/index.html",
+      "source_path": "phase1_results/baseline_output_complete/evaluation_results/index.html",
+      "source_commit": "5ba468d751c846f64e710c2b9b17061714d56693",
+      "mode": "100644",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "recovered/phase1_results/baseline_output_complete/evaluation_results/phase2_readiness.json",
+      "source_path": "phase1_results/baseline_output_complete/evaluation_results/phase2_readiness.json",
+      "source_commit": "9e5c09c7c234da334cd8d451581360270d4a87a7",
+      "mode": "100644",
+      "blob": "9a806aff0a673f9b1dc5318706b93b5a481f542a",
+      "sha256": "da9e427124c20242d7f331a594c81140c600230d1e795b8617b472e3d178283d",
+      "size": 311
+    },
+    {
+      "path": "recovered/phase1_results/baseline_output_complete/evaluation_results/retrieval_augmented_results.json",
+      "source_path": "phase1_results/baseline_output_complete/evaluation_results/retrieval_augmented_results.json",
+      "source_commit": "9e5c09c7c234da334cd8d451581360270d4a87a7",
+      "mode": "100644",
+      "blob": "05bd00e2d5a6e44611d77ad4c45b06d9e7975450",
+      "sha256": "7dbe0b9df020186f9293f65afb92c84d9aa6ab6834a617f067fc377a18f164d9",
+      "size": 466
+    },
+    {
+      "path": "recovered/phase1_results/baseline_output_complete/evaluation_results/training_stats.json",
+      "source_path": "phase1_results/baseline_output_complete/evaluation_results/training_stats.json",
+      "source_commit": "9e5c09c7c234da334cd8d451581360270d4a87a7",
+      "mode": "100644",
+      "blob": "98e9bab1d9767663cf2e1eb26cf975031ddb24c3",
+      "sha256": "d055ad7982d5998386b582682ea1521e8742cc04c5e4db0187db0d7f353f3ac7",
+      "size": 1248
+    },
+    {
+      "path": "recovered/phase2-firma-notebook.py",
+      "source_path": "phase2-firma-notebook.py",
+      "source_commit": "c4b52d38e9f5d230a59b0e33b5341733c38b3128",
+      "mode": "100644",
+      "blob": "d99b2cdacb754cbf579d97d969ca43f5bb032ce5",
+      "sha256": "2e7e25ba4b9127993d79eb95747e2d0cd5901be908d12939b61c43fb50d6b450",
+      "size": 11825
+    },
+    {
+      "path": "submission/LICENSE",
+      "source_path": "LICENSE",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "603c80b0f21124282ddf7a6c85c323ab812ac3d9",
+      "sha256": "a4ed773dca41ec1c62ef6da4dca94cdea0519c56a6f0ac769740e9aa3c5cc4a4",
+      "size": 1073
+    },
+    {
+      "path": "submission/Phase1_results/baseline_models/index.html",
+      "source_path": "Phase1_results/baseline_models/index.html",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "submission/Phase1_results/index.html",
+      "source_path": "Phase1_results/index.html",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "submission/Phase1_scripts/Phase_1.ipynb",
+      "source_path": "Phase1_scripts/Phase_1.ipynb",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "a820dab1ec2a90caf4601867d11cc39c641ac448",
+      "sha256": "72451639271c7555fe594bb894ac70c1cac822169b64b8fe92bf9ad92e2362e4",
+      "size": 101873
+    },
+    {
+      "path": "submission/Phase1_scripts/baseline_implementation.py",
+      "source_path": "Phase1_scripts/baseline_implementation.py",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "2aa721bdc59278d3670e4c57542c838c4fe6ca93",
+      "sha256": "53455049731330e26e0bdb1f9d41daa578398dc47655638aa2e60b286ef8291c",
+      "size": 20987
+    },
+    {
+      "path": "submission/Phase1_scripts/debug-dataset-script.py",
+      "source_path": "Phase1_scripts/debug-dataset-script.py",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "e630d89f3167cd87ddfa7a2ec11b7d58d5b1289a",
+      "sha256": "9645c1cf7bdd554f063efed54765d2d62d2ad2be3acd29879e84251b0381e306",
+      "size": 10990
+    },
+    {
+      "path": "submission/Phase1_scripts/index.html",
+      "source_path": "Phase1_scripts/index.html",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "submission/Phase1_scripts/phase1-ai4m-notebook.py",
+      "source_path": "Phase1_scripts/phase1-ai4m-notebook.py",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "f879904045e89a786de9e1c57535d2e8c65a3bc7",
+      "sha256": "4bb642b9d7ebb2ae5ed2628465aeb81891f5589999a7d4346488346be8e505bd",
+      "size": 11817
+    },
+    {
+      "path": "submission/Phase1_scripts/run-phase1-notebook.py",
+      "source_path": "Phase1_scripts/run-phase1-notebook.py",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "3917073614b7ddbd9b501af56011ff756a371c3b",
+      "sha256": "52f0a57e1440d85512ac18318d1f461bea2e57bb99e45a0a26beadc89868d38c",
+      "size": 6581
+    },
+    {
+      "path": "submission/Phase1_scripts/updated_dataset_curation.py",
+      "source_path": "Phase1_scripts/updated_dataset_curation.py",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "8d7ed69bd708ab6ace93e9ca581308b72c02b5ab",
+      "sha256": "5064377e314df643ca51c3b48632be9eec80eb34fa3f4c35ce992c184ffc873a",
+      "size": 17581
+    },
+    {
+      "path": "submission/Phase1_scripts/visualization_script.py",
+      "source_path": "Phase1_scripts/visualization_script.py",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "9caa9242eacf9b8bf7d27e7c27effd5df1eb79e5",
+      "sha256": "d311ced3a67153eb366b52b61e1005283d900022e3cee83f1a1ec135764839ec",
+      "size": 14275
+    },
+    {
+      "path": "submission/README.md",
+      "source_path": "README.md",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "be0d694257360155d6aae617144c179c1c6e340b",
+      "sha256": "f8034649fd6d92b9fdd01296ceb7f37df7c858cdfb16303a2afecf4597282aef",
+      "size": 8756
+    },
+    {
+      "path": "submission/baseline_comparison_script.py",
+      "source_path": "baseline_comparison_script.py",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "2ca34dd8fa5ba0689ed707c94d42e3b7a881b319",
+      "sha256": "0c6022fc7321d3f89af66b17cb13d7ccf05f88945c22ac130bbb2744dfc8d7ce",
+      "size": 37082
+    },
+    {
+      "path": "submission/evaluate.py",
+      "source_path": "evaluate.py",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "9fafd0f2309c317bcb07acac2f30446c6f23825d",
+      "sha256": "06c561c4fcbacdbcd2efb9f6109a6783a5c816fb3fa238f66c7d8a52d50e1dcf",
+      "size": 46294
+    },
+    {
+      "path": "submission/evaluate_firma_lean.py",
+      "source_path": "evaluate_firma_lean.py",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "28d2d3ebf4e47ef07db5ba0302d1edae65a69079",
+      "sha256": "e5dc925d409776daa742004fdaa8d5a41dbdfbb31b410b3bda7837fbeee194f7",
+      "size": 42052
+    },
+    {
+      "path": "submission/evaluation_script.py",
+      "source_path": "evaluation_script.py",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "bf87887a187641c2518e9b3b3d57dd6fc37a232a",
+      "sha256": "4ede35d679daf6d700a07533386d34a8aa0a13a5b6e8fd1166b82efcb9378fa9",
+      "size": 12669
+    },
+    {
+      "path": "submission/figures/complexity.png",
+      "source_path": "figures/complexity.png",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "43469b9a6b4b411aaeeafb9c75978c4f8ecaa8dd",
+      "sha256": "066532707e88bb05fbe48d4af735700f81b623531c7949909c5a675d2e66df35",
+      "size": 131745
+    },
+    {
+      "path": "submission/figures/performance.png",
+      "source_path": "figures/performance.png",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "d42f6df62388473409589702ef897fd24edae6eb",
+      "sha256": "2e7986efb054d19b3b22d6e672194bbb2757cc9a13b53cf5d2597820c4060d83",
+      "size": 66028
+    },
+    {
+      "path": "submission/firma_herald_evaluation.py",
+      "source_path": "firma_herald_evaluation.py",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "bcec719b768e670dde1d41dcd40a0894006de4d0",
+      "sha256": "2ddb020a3c10274feaba85205a2730253a12e537453b64573f9c40a74208544d",
+      "size": 24948
+    },
+    {
+      "path": "submission/firma_model.py",
+      "source_path": "firma_model.py",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "e4cf5c93e569c8b4793bba61b82fa0fd458532c3",
+      "sha256": "22c55d987716faf42dce64bd13886f7c22e00a2c334c48643b9cb0c09276e37a",
+      "size": 43445
+    },
+    {
+      "path": "submission/firma_model_lean.py",
+      "source_path": "firma_model_lean.py",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "d6c3e50b729393df0b389215a093ce72a8a290f8",
+      "sha256": "e4ca3c547e2412132941c3f1f4da8b5a11ef07ade242bdd1b7b18a7a177b0085",
+      "size": 21582
+    },
+    {
+      "path": "submission/firma_model_t4.py",
+      "source_path": "firma_model_t4.py",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "3aa975c78aed62ebe19e6382e115d40dfaefe43d",
+      "sha256": "0c8664fcb53b490abdc5f85f5ea364ca821a6a1c49e5f0fae4589528c6734fab",
+      "size": 27717
+    },
+    {
+      "path": "submission/launch_script.sh",
+      "source_path": "launch_script.sh",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "1651c88e1ead3a0c1b98ca6da6217588dddfebc2",
+      "sha256": "ce0577678549e236b6335d66096671a02de369bde4486dc44318d4e604b06184",
+      "size": 9556
+    },
+    {
+      "path": "submission/math_alignment_dataset/test_clean.json",
+      "source_path": "math_alignment_dataset/test_clean.json",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "4d99e98abea86ea409f5dc0e259d8147cb4edfe3",
+      "sha256": "38be15c63607e406a1b7de70a68d42d4eab71ca1a907a162658982c95d11ab1d",
+      "size": 96351
+    },
+    {
+      "path": "submission/math_alignment_dataset/train_clean.json",
+      "source_path": "math_alignment_dataset/train_clean.json",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "5c52e7555a187b2cd8dfa812218df26a14cef7c5",
+      "sha256": "525bdbd64692e6aab59d59cfcb38ddd9830d6c59fa4a7254c56547abe63a9a94",
+      "size": 967602
+    },
+    {
+      "path": "submission/math_alignment_dataset/valid_clean.json",
+      "source_path": "math_alignment_dataset/valid_clean.json",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "fb02855e8c5e5e7d71bd2407679e7c7f8a536355",
+      "sha256": "445fb54302820070c9b7303c29763f64c4cc4b0d086490255631d2550b6a3142",
+      "size": 92988
+    },
+    {
+      "path": "submission/train_firma.py",
+      "source_path": "train_firma.py",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "c376edf9a82fe635c8b9cf093fdaef7407a40445",
+      "sha256": "be445af58b247b3581376dabbb1992f323c4d56c241fb53868568f4c7889e448",
+      "size": 16296
+    },
+    {
+      "path": "submission/train_firma_lean.py",
+      "source_path": "train_firma_lean.py",
+      "source_commit": "dc08de39345267ecae8b9ec5e732044f52782f05",
+      "mode": "100644",
+      "blob": "3dc734c423393fcbbd1960194f3a3de72c84c1c5",
+      "sha256": "438da714ba88d1e06ecbc7cd815bd895fca1aff180a18239926aceb3a4c32924",
+      "size": 17615
+    }
+  ],
+  "objects": {
+    "tree": 73,
+    "blob": 55,
+    "commit": 53
+  }
+}

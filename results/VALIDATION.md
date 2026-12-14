@@ -1,4 +1,8 @@
-# Verification update
+# Historical source recovery
+
+The [archive checks](LEGACY.md) cover the recovered submission, deleted files and selected original model, data and evaluation paths. The observed implementation failures are documented separately from the validation results for the maintained code below.
+
+## Verification update
 
 All 111 unproved propositions passed a separate Lean type check. The current proof release passed eight standard-library proof checks and twelve release tests including the historical score replay, split validation, dataset checksums and the offline explorer checks at 375 and 1,360 pixels in Chrome. The historical replay inputs match their original SHA-256 hashes after decompression. See the [proof report](PROOFS.md) and [Lean verification record](lean.json). The following earlier results refer to the previous release.
 
