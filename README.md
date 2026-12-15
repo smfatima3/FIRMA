@@ -4,9 +4,9 @@
 
 Maryam Fatima · MathNLP 2025 · Suzhou, China · pp. 62–76
 
-[Paper](https://aclanthology.org/2025.mathnlp-main.5.pdf) · [Project page](https://smfatima3.github.io/FIRMA/) · [Dataset](data/README.md) · [Original code](#original-code-and-recovered-experiments) · [Evaluation audit](results/AUDIT.md) · [Test record](results/VALIDATION.md) · [Citation](#citation)
+[Paper](https://aclanthology.org/2025.mathnlp-main.5.pdf) · [Project page](https://smfatima3.github.io/FIRMA/) · [Dataset](data/README.md) · [Corrected code](#run-the-corrected-lean-model) · [Original archive](#original-code-and-recovered-experiments) · [Evaluation audit](results/AUDIT.md) · [Test record](results/VALIDATION.md) · [Citation](#citation)
 
-FIRMA studies translation between Lean theorem statements and mathematical English. This repository contains the [original submission and recovered files](legacy/README.md), a [replay of the published scores](#replay-the-published-comparison), [Lean-checked reference proofs](results/PROOFS.md) and a [trainable reconstruction](#train-and-evaluate-the-reconstruction). The original trained checkpoint is unavailable.
+FIRMA studies translation between Lean theorem statements and mathematical English. Start with the [corrected Lean-Workbook implementation](#run-the-corrected-lean-model) for training or the [interactive explorer](https://smfatima3.github.io/FIRMA/#explore) to review the saved outputs. The [original submission](legacy/README.md) remains available for audit. **The 2025 trained checkpoint is unavailable.** The [published-score replay](#replay-the-published-comparison) uses saved text. New runs train new weights.
 
 ## A theorem with a checked proof
 
@@ -96,6 +96,40 @@ The scorer uses the bundled [200-row archive](data/history/comparison.jsonl.gz).
 
 **Interpretation matters.** The paper column includes prompts in FIRMA’s saved predictions. The other columns are diagnostic rescores of existing text. One FIRMA continuation could not be isolated. REAL-Prover returned 374 empty strings in 400 directions. These runs cannot establish a fair comparative advantage or prove mathematical correctness. See the [full analysis](results/AUDIT.md) and [machine-readable results](results/rescore.json).
 
+## Run the corrected Lean model
+
+[Model](firma_lean/firma_model_lean.py) · [Trainer](firma_lean/train_firma_lean.py) · [Evaluator](firma_lean/evaluate_firma_lean.py) · [Regression tests](tests/test_firma_lean.py) · [Repair report](results/REPAIRS.md)
+
+Use `firma_lean` for new experiments based on the original Lean-Workbook code. It retains the submission’s multi-head attention, feed-forward network, two-layer bidirectional GRU and gated four-expert router. The encoder processes the known prompt only. Both the loss and greedy decoder now use the direction and routed features. Training uses LoRA and an auxiliary source complexity label. These are statement translations. The evaluator leaves generated proof status unchecked.
+
+### Quick check
+
+The offline tests use tiny randomly initialized Qwen2 and Qwen3 models and the published splits. No model download is needed after installing the dependencies.
+
+```bash
+python -m pip install -r requirements-model.txt
+python -m unittest discover -s tests -p "test_firma_lean.py" -v
+python -m unittest discover -s tests -p "test_lean_pipeline.py" -v
+python -m firma_lean.phase1 --summary
+```
+
+### Train and compare
+
+These commands run a small pipeline check on a pretrained Qwen3 base. The first use may download several GB. Use fresh output directories and allow memory for the base model, full-width encoder and optimizer. The default device is CPU. Add `--device cuda` on a suitable GPU. For repeatable runs, pass the same Hub commit hash with `--revision` to training and baseline evaluation.
+
+```bash
+python -m firma_lean.train_firma_lean --base Qwen/Qwen3-0.6B --limit 2 --max-length 1024 --out runs/lean
+python -m firma_lean.evaluate_firma_lean --checkpoint runs/lean --limit 2 --max-new-tokens 32 --out runs/lean-eval
+python -m firma_lean.evaluate_firma_lean --base Qwen/Qwen3-0.6B --limit 2 --max-new-tokens 32 --out runs/base-eval
+python -m firma_lean.baseline_comparison_script runs/lean-eval runs/base-eval
+```
+
+Remove `--limit` from all three runs to use the full released splits. The trainer verifies the manifest before sampling, logs excluded pairs and selects the lowest validation negative log likelihood per answer token. The saved checkpoint contains LoRA and FIRMA weights. Reloading requires the same frozen base and tokenizer. Preserve the original directory unchanged if using local weights.
+
+Evaluation writes references, predictions and a report. A failed direction gets a null prediction, an error message and zero credit in the full-set scores. The evaluator exits unsuccessfully after saving an incomplete report. Comparison checks the references and protocol, then recomputes full-set and shared-success scores separately for each direction. BLEU and ROUGE-L measure text overlap. They cannot verify a theorem.
+
+For inference checks, use `--variant no_encoder`, `no_router`, `no_direction` or `adapter_off` with `--checkpoint`. The last option keeps LoRA active. Use `--base` for an unmodified baseline. None of these inference switches retrains a model.
+
 ## Original code and recovered experiments
 
 [2025 submission](legacy/submission/) · [Recovered files](legacy/recovered/) · [Original 53 commits](https://github.com/smfatima3/FIRMA/commits/codex/anonymous-history/) · [Test findings](results/LEGACY.md)
@@ -104,11 +138,11 @@ The original [Lean model](legacy/submission/firma_model_lean.py) and [training s
 
 **Use the historical code with care.** In a CPU test with a small random Qwen2, the original Lean wrapper returned the base model’s translation logits, and its router received no gradients. The original split logic also produced overlapping training and evaluation IDs on synthetic data. These checks expose failure modes. They do not establish how often they occurred in the published experiments.
 
-Run `python -B legacy/checks.py` to check the archive and `python -B legacy/checks.py --model` for the CPU probes. The original trained checkpoint remains unavailable. The training instructions below use the separately maintained reconstruction.
+Run `python -B legacy/checks.py` to check the archive and `python -B legacy/checks.py --model` for the CPU probes. The original trained checkpoint remains unavailable. See [the fixes and their tests](results/REPAIRS.md). The smaller reconstruction below remains a separate experiment.
 
 ## Train and evaluate the reconstruction
 
-The training path pairs a Qwen causal language model with LoRA, a direction embedding, causal attention on the source, a learned four-expert router and an auxiliary complexity loss. Prompts and padding are excluded from the translation loss. A pair that exceeds the token budget is logged and omitted in both directions. Missing data, failed generation and non-finite losses stop the run.
+The separate root-level scripts pair a Qwen causal language model with LoRA, a direction embedding, causal attention on the source, a learned four-expert router and an auxiliary complexity loss. Prompts and padding are excluded from the translation loss. A pair that exceeds the token budget is logged and omitted in both directions. Missing data, failed generation and non-finite losses stop the run.
 
 ```bash
 python -m pip install -r requirements-model.txt

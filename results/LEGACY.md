@@ -2,6 +2,8 @@
 
 [Browse the preserved files](../legacy/README.md) · [Original commit](https://github.com/smfatima3/FIRMA/commit/dc08de39345267ecae8b9ec5e732044f52782f05) · [Run the checks](../legacy/checks.py)
 
+**For new runs use the [corrected Lean implementation](../README.md#run-the-corrected-lean-model).** The [repair report](REPAIRS.md) maps these observations to regression tests. The checks on this page intentionally reproduce the archived behavior.
+
 The recovered code explains several ways that training and evaluation could go wrong. **The original Lean wrapper returned the base model’s translation logits on our test input.** The router received no gradient from the combined loss. Separately, independently sampled splits overlapped on controlled inputs. These are reproducible behaviors of the archived code. They do not establish which exact version or configuration produced a particular paper result.
 
 ## Tests and observations

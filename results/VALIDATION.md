@@ -1,4 +1,8 @@
-# Historical source recovery
+# Corrected Lean implementation
+
+See [the repair report](REPAIRS.md) for the current model, full-split integration test and checks against the archived failures. Earlier release records follow.
+
+## Historical source recovery
 
 The [archive checks](LEGACY.md) cover the recovered submission, deleted files and selected original model, data and evaluation paths. The observed implementation failures are documented separately from the validation results for the maintained code below.
 
